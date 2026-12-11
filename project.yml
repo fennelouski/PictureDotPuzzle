@@ -1,0 +1,146 @@
+# Source of truth for Circles.xcodeproj. Regenerate with: xcodegen generate
+name: Circles
+options:
+  bundleIdPrefix: com.nathanfennel
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: EJLR2RPSV2
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "2.0"
+    CURRENT_PROJECT_VERSION: "6"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    TARGETED_DEVICE_FAMILY: "1,2"
+    SUPPORTS_MACCATALYST: YES
+    SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+    DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER: NO
+packages:
+  CirclesCore: { path: Packages/CirclesCore }
+  CirclesRender: { path: Packages/CirclesRender }
+  CirclesMedia: { path: Packages/CirclesMedia }
+  CirclesContent: { path: Packages/CirclesContent }
+  CirclesInbox: { path: Packages/CirclesInbox }
+  CirclesSound: { path: Packages/CirclesSound }
+  CirclesPlatform: { path: Packages/CirclesPlatform }
+  CirclesCamera: { path: Packages/CirclesCamera }
+  CirclesModel: { path: Packages/CirclesModel }
+  CirclesCanvas: { path: Packages/CirclesCanvas }
+  CirclesExport: { path: Packages/CirclesExport }
+  FeaturePlay: { path: Packages/FeaturePlay }
+  FeatureShare: { path: Packages/FeatureShare }
+  FeatureHome: { path: Packages/FeatureHome }
+  FeatureSources: { path: Packages/FeatureSources }
+  FeatureGuess: { path: Packages/FeatureGuess }
+targets:
+  Circles:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+        excludes: ["Info.plist", "*.entitlements"]
+    dependencies:
+      - package: CirclesCore
+      - package: CirclesContent
+      - package: CirclesInbox
+      - package: CirclesSound
+      - package: CirclesPlatform
+      - package: CirclesModel
+      - package: FeaturePlay
+      - package: FeatureShare
+      - package: FeatureHome
+      - package: FeatureSources
+      - package: FeatureGuess
+      - target: CirclesShare
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Circles to the Max
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.photography
+        ITSAppUsesNonExemptEncryption: false
+        CADisableMinimumFrameDurationOnPhone: true
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSCameraUsageDescription: Circles uses the camera to turn what you see into dots. Nothing leaves your device.
+        NSPhotoLibraryAddUsageDescription: Circles saves the pictures and videos you export to your photo library.
+        CFBundleURLTypes:
+          - CFBundleURLName: com.nathanfennel.circlestothemax
+            CFBundleURLSchemes: [circles]
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Image
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [public.image]
+        LSSupportsOpeningDocumentsInPlace: true
+    entitlements:
+      path: App/Circles.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.nathanfennel.circlestothemax]
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.device.camera: true
+        com.apple.security.files.user-selected.read-write: true
+        com.apple.security.personal-information.photos-library: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nathanfennel.circlestothemax
+        PRODUCT_NAME: Circles
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+  CirclesShare:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: ShareExtension
+        excludes: ["Info.plist", "*.entitlements"]
+    dependencies:
+      - package: CirclesInbox
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nathanfennel.circlestothemax.share
+        PRODUCT_NAME: CirclesShare
+        INFOPLIST_FILE: ShareExtension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: ShareExtension/ShareExtension.entitlements
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
+  CirclesUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: Circles
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nathanfennel.circlestothemax.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Circles
+        SUPPORTS_MACCATALYST: NO
+schemes:
+  Circles:
+    build:
+      targets:
+        Circles: all
+        CirclesUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - CirclesUITests

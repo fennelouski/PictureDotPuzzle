@@ -1,17 +1,78 @@
-# Circles to the Max release preparation
+# Circles 2.0: what was built and what was checked
 
-The existing PictureDotPuzzle repository is the original source for Circles to the Max, Apple ID 1071902904. Its literal bundle identifier com.nathanfennel.circlestothemax was committed in January 2016 and still matches the live App Store record. Source master 4a1f70c5da55e4176fcbaa689ea87d2d53c305aa was clean and matched the remote before this work. The live version 1.0 was Ready for Distribution but historically removed for inactivity. This update is 1.1, build 4.
+Written 2026-12-11 after the rebuild session. Nothing is committed, uploaded or submitted. The work
+sits uncommitted on branch `circles-2`.
 
-The SwiftUI home and settings screens wrap the original Objective-C photo-to-circle canvas. Photo selection, circle subdivision, shape slider, automatic reveal, reset and native image sharing remain. Settings persist appearance and real animation durations. Photo contents and canvas are temporary; Home warns before clearing the canvas. No account, server, analytics, advertisements or purchase system was added.
+## What changed
 
-Build corrections recover the original NKFToolbar from the user's own repository at 56a66ab7c11afdf9d315331342191715c5327ff9 and vendor it into this repository. The original external sibling path could not compile. The existing privacy manifest and modern launch storyboard are now compiled resources. Xcode derives icon sizes from the original 1024 artwork; unused historical icon files remain under Release/LegacyIconSources. iOS 16 is the minimum for NavigationStack and the native photo picker.
+The Objective-C app (one `UIView` per dot) is replaced by a Swift app. The old sources were deleted
+from the working tree and are still in git history on `main`.
 
-Renderer fixes initialize color averages, correctly sample normalized source pixels and transparent colors, crop images without stretching, bound decoded working images to 1024 square pixels, correct quadtree counts/progress, forward canvas touch coordinates, avoid the canvas ownership cycle and keep UIKit export on the main queue. Pending automation work is invalidated when paused/reset/exited so an old canvas cannot keep changing the current model.
+- `project.yml` generates `Circles.xcodeproj` with XcodeGen. Targets: app `Circles`, share extension
+  `CirclesShare`, UI tests `CirclesUITests`. Bundle id, team and App Store record are unchanged.
+  Version 2.0, build 6. Minimum iOS 18 (same devices as iOS 17). Mac Catalyst is on.
+- `Packages/` holds 16 local Swift packages so each part builds and tests alone:
+  - `CirclesCore`: quadtree, canvas grids for six proportions, reveal planner, replay log, export presets.
+  - `CirclesRender`: Metal renderer. Dots are instanced quads. Colors come from the picture's mip
+    chain on the GPU, so a photo, a video frame or a camera frame all work, and two pictures cross-fade
+    with one number. Ten shapes, six styles, six color filters, four backdrops.
+  - `CirclesCanvas`: the touchable canvas (multi-touch brush, pointer hover, keyboard, VoiceOver
+    adjustable), automatic reveal, photo-to-photo morph, live video and camera frames.
+  - `CirclesExport`: MP4 (H.264 or HEVC, with the popping sounds), GIF and PNG in social sizes.
+  - `CirclesMedia`: image decoding, EXIF/GPS/depth metadata, palette, saliency, suggestions.
+  - `CirclesContent`: emoji renderer, drawn sample art, journey packs, emoji game data, link fetcher.
+  - `CirclesSound`, `CirclesPlatform` (design kit, haptics, iPhone Duo fold support), `CirclesCamera`,
+    `CirclesInbox` (App Group inbox shared with the extension), `CirclesModel` (settings, saved pieces,
+    stats, router).
+  - `FeatureHome`, `FeaturePlay`, `FeatureShare`, `FeatureSources`, `FeatureGuess`: the screens.
 
-Run `bash scripts/check_render_core.sh` for four headless check groups against the actual C functions used by the UIKit renderer. These check real CoreGraphics pixel output and alpha, geometry for offset/odd dimensions, centered photo cropping, and complete quadtree counts/progress. No Simulator or native app window is launched. This is not a UIKit runtime or screenshot test.
+## Checked on this Mac (Xcode 27.2)
 
-Native verification remains necessary. Launch on iPhone and iPad, choose and cancel a photo, test a rotated portrait photo and large image, subdivide by touch/drag, adjust shape and animation settings, automate/pause/reset repeatedly, export an image through Share including Save Image, cancel the return-home warning, and confirm relaunch preserves settings while temporary artwork is cleared. Check landscape, iPad split view, text sizes, VoiceOver toolbar labels and Reduce Motion. Actual screenshots must be captured from this build.
+Run `scripts/test.sh` to repeat the package tests and both app builds.
 
-Build 4 removes the eight legacy sample JPGs, whose authorship/redistribution evidence was not recorded, and uses one newly generated floral still-life image as the sole bundled example. This removes the unresolved rights dependency from the binary. The generated image and prompt are recorded in `Release/SAMPLE_IMAGE_PROVENANCE.md`. Original third-party code and notices remain, including Apple image-effects terms; the Icalia Labs helper includes its original MIT license in the bundled ThirdPartyNotices.txt, verified from [the author’s upstream source](https://github.com/Adrian2112/UIImage-BlurredFrame/blob/b2af8f1cd3aa62081dbc71802190597bd88f4c5d/LICENSE).
+| Check | Result |
+| --- | --- |
+| Package tests, headless | Core 16, Render 11, Canvas 10, Export 9, Model 6, Platform 44, Media 41, Content 39, Inbox 17, Sound 13, Camera 11, Guess 6, Home 1. All pass (one Content test and the sample-export helper skip by design). |
+| Renderer speed | 262,144 dots at 1080 x 1080 in 1.7 ms per frame (offscreen, this Mac). |
+| Export speed | 1080 x 1920 video at 117 frames per second (this Mac). |
+| Export format, read with ffprobe | 1080 x 1920, 1080 x 1350 and 1080 x 1080: H.264 High, yuv420p, BT.709 tags, square pixels, constant 30 fps, AAC-LC 44.1 kHz stereo, moov atom first. GIF 480 x 480, 119 frames, 2.2 MB. PNG 2160 x 2160. |
+| App build | iOS Simulator and Mac Catalyst both succeed (unsigned). |
+| UI tests, iPhone 17 Pro simulator, iOS 27.2 | 6 of 6 pass with real touches: home and sources, tap and drag reveal then finish then next picture, share sheet exporting a video, emoji composer, a Guess the emoji round, a setting surviving a relaunch. |
+| Screens looked at | iPhone 17 Pro, iPhone SE (375 points wide), iPhone Duo outer screen, iPad mini, and the Duo inner screen at 669 x 951 with a pretend book fold and laptop fold. Contact sheets are in `Release/verification-2026-12-11/`. |
+| Mac Catalyst | Launched in the background, ran 21 seconds without crashing, quit. Its window was not looked at. |
 
-The release audit directory records the signed build 4 archive and independent native screenshots. Targeted iPhone and iPad UI tests passed for launch, Settings, the bundled sample canvas, touch subdivision, automatic reveal, Home confirmation and canvas reset. The iPhone and iPad screenshot assets are at `app-store-audit/2026-09-27-release/circles-to-the-max/native-qa-2026-09-29/`. Photo picker selection, image sharing, accessibility, and iPad multitasking still need final native checks; no App Store upload or submission is implied by the archive.
+Two real bugs were found by these checks and fixed: the video writer stalled forever at about 98
+percent at full size (sound track never marked finished), and progress read 4 percent on a picture
+that looked half revealed.
+
+## Not checked
+
+- **A real iPhone Duo, and its inner screen in the Simulator.** `simctl` cannot unfold the device, so
+  the inner layouts were driven with `-CirclesCanvasSize 669x951 -CirclesSimulatedFold book|laptop` on
+  an iPad. The real fold region, hinge and camera behavior need hardware or the Device Hub buttons.
+- **Camera.** The Simulator has no camera. The screen shows its "No camera here" state there. Live
+  camera dots, the shutter and lens switching have not run on a device.
+- **Share extension at run time.** It builds and is embedded, and the inbox and link parsing have
+  unit tests. Sharing a photo or link from another app into Circles was not exercised. Simulator
+  builds here were unsigned, so the App Group entitlement was not active in them.
+- **Link import over the network, video import, Memoji sticker capture, Save to Photos, drag and
+  drop, paste.** Code paths exist and the fetcher has stubbed tests. None was run by hand.
+- **The `circles://` link.** The scheme is registered and its handling is unit tested. In the
+  Simulator the system asked "Open in Circles to the Max?" and the prompt was not confirmed.
+- **Sound and haptics** cannot be judged in a Simulator.
+- **VoiceOver, largest text sizes, dark mode.** Labels and the adjustable canvas are in place. No
+  pass was made with them switched on.
+- **Signing, archive, upload.** Not attempted. The App Group needs to be registered for the team.
+- **Code review.** The second review pass over the six early packages was cut short by usage limits.
+  The canvas, exporter and five screen packages had no independent review at all.
+
+## Debug switches
+
+Launch arguments that work in any build:
+
+- `-CirclesDemo play|photo|emoji|settings|link|camera|video|guess` opens that screen.
+- `-CirclesDemoAuto 1` starts the automatic reveal.
+- `-CirclesCanvasSize 669x951` frames the app at that size.
+- `-CirclesSimulatedFold book|bookFlat|laptop|laptopFlat` and `-CirclesSimulatedHinge <degrees>`.
+
+`scripts/screenshots.sh <dir>` captures the main screens on every `Circles ...` simulator.

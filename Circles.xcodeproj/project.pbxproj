@@ -1,0 +1,809 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		2761466711DDE602D2FE8F75 /* FeatureGuess in Frameworks */ = {isa = PBXBuildFile; productRef = 16CB236303D31338206A7D6F /* FeatureGuess */; };
+		2B7DE3B0E85E11D794FAD9D2 /* CirclesUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A62A59660B6EE4B6AF6103BC /* CirclesUITests.swift */; };
+		2E37C3FEA94AF90E8E808991 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = DCE05E2F19B00346D43A4930 /* PrivacyInfo.xcprivacy */; };
+		336CFBA0A2625206496E7857 /* SampleVase.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 403A7631CAEEABD610E8A578 /* SampleVase.jpg */; };
+		41620D7F57D5270378BAB374 /* CirclesApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCB6D6525CD5E51D00FDDDF8 /* CirclesApp.swift */; };
+		4907562CE7FAA3FDF5956BE7 /* CirclesInbox in Frameworks */ = {isa = PBXBuildFile; productRef = 11F0D4CBE14EA45050685999 /* CirclesInbox */; };
+		4B95912CECF62CFD35066339 /* CirclesShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 2531AB4DD3E0C6856E2AE5D9 /* CirclesShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		541098EDA1465C3570BF3870 /* CirclesContent in Frameworks */ = {isa = PBXBuildFile; productRef = E60E63B7BA75A81451A04DF2 /* CirclesContent */; };
+		559A9A6755FF3445AEA95E04 /* CirclesInbox in Frameworks */ = {isa = PBXBuildFile; productRef = 76FB06BC6496606E192C00A5 /* CirclesInbox */; };
+		655B495533EB773DEE720C0B /* CirclesCore in Frameworks */ = {isa = PBXBuildFile; productRef = 126E0C4C0DF259C542F669BB /* CirclesCore */; };
+		7C5523E6FBECD7B90A1E6E9F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 4122AF1419B0196DDDD297D2 /* PrivacyInfo.xcprivacy */; };
+		7F72544A926537364A9DAB83 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D724FB16E0448E62684221E /* ShareViewController.swift */; };
+		87305E203AFE400E050708E7 /* CirclesSound in Frameworks */ = {isa = PBXBuildFile; productRef = 522BE9DFBD598B7710877E0D /* CirclesSound */; };
+		8EF917A570B2812BADD047D1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 06AED15EE53A15C220911229 /* Assets.xcassets */; };
+		BACF811524529FB642D1E4A0 /* FeatureShare in Frameworks */ = {isa = PBXBuildFile; productRef = 01D8D2555EE7B6045EEA5FAA /* FeatureShare */; };
+		C012444F530D84353ADB2CBC /* FeatureSources in Frameworks */ = {isa = PBXBuildFile; productRef = 173480A18A7A86FEED22F37E /* FeatureSources */; };
+		CE9C3F2C58BB2D75F7CD6F9F /* FeaturePlay in Frameworks */ = {isa = PBXBuildFile; productRef = 6517DFD9FB86C6EF07454706 /* FeaturePlay */; };
+		D2CD80B93D242DEFCCDBF1C9 /* FeatureHome in Frameworks */ = {isa = PBXBuildFile; productRef = 6C8D9E259EBE6E7451382669 /* FeatureHome */; };
+		E89070A9122BDBF51A3AA552 /* CirclesPlatform in Frameworks */ = {isa = PBXBuildFile; productRef = 703460A3ABC1AC4637B847F2 /* CirclesPlatform */; };
+		FD77B5BB04E05D8447A7EC95 /* CirclesModel in Frameworks */ = {isa = PBXBuildFile; productRef = 536C66BEA759DC8B03E32AEB /* CirclesModel */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		2EBE4620E0BD9A87CA25FF65 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0FDEDFCD41F2640DD8D6C92D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7F13CFCF9A78ABA36942A262;
+			remoteInfo = Circles;
+		};
+		B44E973A665363863A45CA47 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0FDEDFCD41F2640DD8D6C92D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F01FC8C7A074AD028CE0EDC3;
+			remoteInfo = CirclesShare;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		E0095C36337F60F2BB7CE84E /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				4B95912CECF62CFD35066339 /* CirclesShare.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		03BDA1951C674A4A96EB4773 /* CirclesCanvas */ = {isa = PBXFileReference; lastKnownFileType = folder; name = CirclesCanvas; path = Packages/CirclesCanvas; sourceTree = SOURCE_ROOT; };
+		06AED15EE53A15C220911229 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		133C4CC9546478A2FACAE4D2 /* FeaturePlay */ = {isa = PBXFileReference; lastKnownFileType = folder; name = FeaturePlay; path = Packages/FeaturePlay; sourceTree = SOURCE_ROOT; };
+		208FE03D01D8F1972E2D2B16 /* FeatureShare */ = {isa = PBXFileReference; lastKnownFileType = folder; name = FeatureShare; path = Packages/FeatureShare; sourceTree = SOURCE_ROOT; };
+		2531AB4DD3E0C6856E2AE5D9 /* CirclesShare.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = CirclesShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		264BD491E862C3EFD84E6196 /* CirclesUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CirclesUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		373A3F7AE8EFDEB259384581 /* CirclesPlatform */ = {isa = PBXFileReference; lastKnownFileType = folder; name = CirclesPlatform; path = Packages/CirclesPlatform; sourceTree = SOURCE_ROOT; };
+		403A7631CAEEABD610E8A578 /* SampleVase.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = SampleVase.jpg; sourceTree = "<group>"; };
+		4122AF1419B0196DDDD297D2 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		48960BF1E3E841F029554797 /* CirclesSound */ = {isa = PBXFileReference; lastKnownFileType = folder; name = CirclesSound; path = Packages/CirclesSound; sourceTree = SOURCE_ROOT; };
+		5CAC1CA0BAA13B7CF17F2060 /* CirclesExport */ = {isa = PBXFileReference; lastKnownFileType = folder; name = CirclesExport; path = Packages/CirclesExport; sourceTree = SOURCE_ROOT; };
+		60787BAE01C2AEFCDCFDDCE1 /* FeatureGuess */ = {isa = PBXFileReference; lastKnownFileType = folder; name = FeatureGuess; path = Packages/FeatureGuess; sourceTree = SOURCE_ROOT; };
+		6442CA2D9BADB8814DD98FFF /* CirclesContent */ = {isa = PBXFileReference; lastKnownFileType = folder; name = CirclesContent; path = Packages/CirclesContent; sourceTree = SOURCE_ROOT; };
+		6AC9D139F5A44F747F71F50D /* CirclesModel */ = {isa = PBXFileReference; lastKnownFileType = folder; name = CirclesModel; path = Packages/CirclesModel; sourceTree = SOURCE_ROOT; };
+		7BEE8676507C55609101A301 /* CirclesRender */ = {isa = PBXFileReference; lastKnownFileType = folder; name = CirclesRender; path = Packages/CirclesRender; sourceTree = SOURCE_ROOT; };
+		7E482ACD3398C3140F4C0192 /* CirclesCamera */ = {isa = PBXFileReference; lastKnownFileType = folder; name = CirclesCamera; path = Packages/CirclesCamera; sourceTree = SOURCE_ROOT; };
+		7EE91584C48A441B6299BC5A /* CirclesCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = CirclesCore; path = Packages/CirclesCore; sourceTree = SOURCE_ROOT; };
+		884D728655604997849F5617 /* CirclesInbox */ = {isa = PBXFileReference; lastKnownFileType = folder; name = CirclesInbox; path = Packages/CirclesInbox; sourceTree = SOURCE_ROOT; };
+		8D724FB16E0448E62684221E /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		A62A59660B6EE4B6AF6103BC /* CirclesUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CirclesUITests.swift; sourceTree = "<group>"; };
+		DAC7D855361DD9E1376958FA /* FeatureSources */ = {isa = PBXFileReference; lastKnownFileType = folder; name = FeatureSources; path = Packages/FeatureSources; sourceTree = SOURCE_ROOT; };
+		DCB6D6525CD5E51D00FDDDF8 /* CirclesApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CirclesApp.swift; sourceTree = "<group>"; };
+		DCE05E2F19B00346D43A4930 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		E2E5472EF9C47C16E3B2D458 /* Circles.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Circles.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F7A48C1136CE1A76D9881FFF /* FeatureHome */ = {isa = PBXFileReference; lastKnownFileType = folder; name = FeatureHome; path = Packages/FeatureHome; sourceTree = SOURCE_ROOT; };
+		FD2DCC23C6D79705B2FB0A38 /* CirclesMedia */ = {isa = PBXFileReference; lastKnownFileType = folder; name = CirclesMedia; path = Packages/CirclesMedia; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		CC7DDCF97E9B39DB072300A5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				559A9A6755FF3445AEA95E04 /* CirclesInbox in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E56C7386CB0F240934025C62 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				655B495533EB773DEE720C0B /* CirclesCore in Frameworks */,
+				541098EDA1465C3570BF3870 /* CirclesContent in Frameworks */,
+				4907562CE7FAA3FDF5956BE7 /* CirclesInbox in Frameworks */,
+				87305E203AFE400E050708E7 /* CirclesSound in Frameworks */,
+				E89070A9122BDBF51A3AA552 /* CirclesPlatform in Frameworks */,
+				FD77B5BB04E05D8447A7EC95 /* CirclesModel in Frameworks */,
+				CE9C3F2C58BB2D75F7CD6F9F /* FeaturePlay in Frameworks */,
+				BACF811524529FB642D1E4A0 /* FeatureShare in Frameworks */,
+				D2CD80B93D242DEFCCDBF1C9 /* FeatureHome in Frameworks */,
+				C012444F530D84353ADB2CBC /* FeatureSources in Frameworks */,
+				2761466711DDE602D2FE8F75 /* FeatureGuess in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		063099EEAA95FB71FFC99813 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E2E5472EF9C47C16E3B2D458 /* Circles.app */,
+				2531AB4DD3E0C6856E2AE5D9 /* CirclesShare.appex */,
+				264BD491E862C3EFD84E6196 /* CirclesUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		08A0F78B129A1B279BCE8C9C /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				403A7631CAEEABD610E8A578 /* SampleVase.jpg */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		34FB99AE01AB77ED07389643 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				7E482ACD3398C3140F4C0192 /* CirclesCamera */,
+				03BDA1951C674A4A96EB4773 /* CirclesCanvas */,
+				6442CA2D9BADB8814DD98FFF /* CirclesContent */,
+				7EE91584C48A441B6299BC5A /* CirclesCore */,
+				5CAC1CA0BAA13B7CF17F2060 /* CirclesExport */,
+				884D728655604997849F5617 /* CirclesInbox */,
+				FD2DCC23C6D79705B2FB0A38 /* CirclesMedia */,
+				6AC9D139F5A44F747F71F50D /* CirclesModel */,
+				373A3F7AE8EFDEB259384581 /* CirclesPlatform */,
+				7BEE8676507C55609101A301 /* CirclesRender */,
+				48960BF1E3E841F029554797 /* CirclesSound */,
+				60787BAE01C2AEFCDCFDDCE1 /* FeatureGuess */,
+				F7A48C1136CE1A76D9881FFF /* FeatureHome */,
+				133C4CC9546478A2FACAE4D2 /* FeaturePlay */,
+				208FE03D01D8F1972E2D2B16 /* FeatureShare */,
+				DAC7D855361DD9E1376958FA /* FeatureSources */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		499FE6BED7256856C91EE716 = {
+			isa = PBXGroup;
+			children = (
+				E5303BF2DAC763F56560D846 /* App */,
+				34FB99AE01AB77ED07389643 /* Packages */,
+				7D71EC9851DB8CB48AE69D4F /* ShareExtension */,
+				A1ADA5F91FE6F239E6BFEDD4 /* UITests */,
+				063099EEAA95FB71FFC99813 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		7D71EC9851DB8CB48AE69D4F /* ShareExtension */ = {
+			isa = PBXGroup;
+			children = (
+				4122AF1419B0196DDDD297D2 /* PrivacyInfo.xcprivacy */,
+				8D724FB16E0448E62684221E /* ShareViewController.swift */,
+			);
+			path = ShareExtension;
+			sourceTree = "<group>";
+		};
+		A1ADA5F91FE6F239E6BFEDD4 /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				A62A59660B6EE4B6AF6103BC /* CirclesUITests.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		E5303BF2DAC763F56560D846 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				06AED15EE53A15C220911229 /* Assets.xcassets */,
+				DCB6D6525CD5E51D00FDDDF8 /* CirclesApp.swift */,
+				DCE05E2F19B00346D43A4930 /* PrivacyInfo.xcprivacy */,
+				08A0F78B129A1B279BCE8C9C /* Resources */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		7F13CFCF9A78ABA36942A262 /* Circles */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5154CCB0009C347BE3B99881 /* Build configuration list for PBXNativeTarget "Circles" */;
+			buildPhases = (
+				80027BDF2B7EAAAC1EF7A623 /* Sources */,
+				714E836A2531044EE213C481 /* Resources */,
+				E56C7386CB0F240934025C62 /* Frameworks */,
+				E0095C36337F60F2BB7CE84E /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				60A49653DFF91B55B380F1BA /* PBXTargetDependency */,
+			);
+			name = Circles;
+			packageProductDependencies = (
+				126E0C4C0DF259C542F669BB /* CirclesCore */,
+				E60E63B7BA75A81451A04DF2 /* CirclesContent */,
+				11F0D4CBE14EA45050685999 /* CirclesInbox */,
+				522BE9DFBD598B7710877E0D /* CirclesSound */,
+				703460A3ABC1AC4637B847F2 /* CirclesPlatform */,
+				536C66BEA759DC8B03E32AEB /* CirclesModel */,
+				6517DFD9FB86C6EF07454706 /* FeaturePlay */,
+				01D8D2555EE7B6045EEA5FAA /* FeatureShare */,
+				6C8D9E259EBE6E7451382669 /* FeatureHome */,
+				173480A18A7A86FEED22F37E /* FeatureSources */,
+				16CB236303D31338206A7D6F /* FeatureGuess */,
+			);
+			productName = Circles;
+			productReference = E2E5472EF9C47C16E3B2D458 /* Circles.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A5061F6CBE5F09948921F516 /* CirclesUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B1E069EAAFEF1D006AA7471E /* Build configuration list for PBXNativeTarget "CirclesUITests" */;
+			buildPhases = (
+				D2FB1936921BB371AFF018BC /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6F6E52FF317A241E2CE05538 /* PBXTargetDependency */,
+			);
+			name = CirclesUITests;
+			packageProductDependencies = (
+			);
+			productName = CirclesUITests;
+			productReference = 264BD491E862C3EFD84E6196 /* CirclesUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		F01FC8C7A074AD028CE0EDC3 /* CirclesShare */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 90F9C6DDC17D5C2573004630 /* Build configuration list for PBXNativeTarget "CirclesShare" */;
+			buildPhases = (
+				8575152EBBAAA0C16F3608A0 /* Sources */,
+				6BDAB4834715CC336CA43DA8 /* Resources */,
+				CC7DDCF97E9B39DB072300A5 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CirclesShare;
+			packageProductDependencies = (
+				76FB06BC6496606E192C00A5 /* CirclesInbox */,
+			);
+			productName = CirclesShare;
+			productReference = 2531AB4DD3E0C6856E2AE5D9 /* CirclesShare.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		0FDEDFCD41F2640DD8D6C92D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					7F13CFCF9A78ABA36942A262 = {
+						DevelopmentTeam = EJLR2RPSV2;
+						ProvisioningStyle = Automatic;
+					};
+					A5061F6CBE5F09948921F516 = {
+						DevelopmentTeam = EJLR2RPSV2;
+						ProvisioningStyle = Automatic;
+						TestTargetID = 7F13CFCF9A78ABA36942A262;
+					};
+					F01FC8C7A074AD028CE0EDC3 = {
+						DevelopmentTeam = EJLR2RPSV2;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 66B7F25794744D939AFF4333 /* Build configuration list for PBXProject "Circles" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 499FE6BED7256856C91EE716;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				DFA9D3FEF4480032EBA0A23E /* XCLocalSwiftPackageReference "Packages/CirclesCamera" */,
+				ABE4F0935C2C64DCE2897004 /* XCLocalSwiftPackageReference "Packages/CirclesCanvas" */,
+				53D65C4BE3484DF7A978CB2C /* XCLocalSwiftPackageReference "Packages/CirclesContent" */,
+				82E3872CF3E2E73A084208AF /* XCLocalSwiftPackageReference "Packages/CirclesCore" */,
+				F8E9785AA958DB59CCBC67EB /* XCLocalSwiftPackageReference "Packages/CirclesExport" */,
+				2F2469C5E7962C6C5DBB5AE6 /* XCLocalSwiftPackageReference "Packages/CirclesInbox" */,
+				FF6E22FB40F3A08C835DE2A9 /* XCLocalSwiftPackageReference "Packages/CirclesMedia" */,
+				77C211ABD68563129842E344 /* XCLocalSwiftPackageReference "Packages/CirclesModel" */,
+				08FFEF178209370BE58F610B /* XCLocalSwiftPackageReference "Packages/CirclesPlatform" */,
+				58971DC4BE1BE03D74C2799D /* XCLocalSwiftPackageReference "Packages/CirclesRender" */,
+				D9D3558490C2F4C6A9B0ACB6 /* XCLocalSwiftPackageReference "Packages/CirclesSound" */,
+				CB7E9148C08CCE66B7BCD1C6 /* XCLocalSwiftPackageReference "Packages/FeatureGuess" */,
+				EAE00B7ACDB6C099C232F6E3 /* XCLocalSwiftPackageReference "Packages/FeatureHome" */,
+				E10B54E28139628EBFB9DA58 /* XCLocalSwiftPackageReference "Packages/FeaturePlay" */,
+				E52EBE2C4AA88ED143B217E8 /* XCLocalSwiftPackageReference "Packages/FeatureShare" */,
+				B21B4B095570D6DBEA97BB85 /* XCLocalSwiftPackageReference "Packages/FeatureSources" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 063099EEAA95FB71FFC99813 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				7F13CFCF9A78ABA36942A262 /* Circles */,
+				F01FC8C7A074AD028CE0EDC3 /* CirclesShare */,
+				A5061F6CBE5F09948921F516 /* CirclesUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		6BDAB4834715CC336CA43DA8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7C5523E6FBECD7B90A1E6E9F /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		714E836A2531044EE213C481 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8EF917A570B2812BADD047D1 /* Assets.xcassets in Resources */,
+				2E37C3FEA94AF90E8E808991 /* PrivacyInfo.xcprivacy in Resources */,
+				336CFBA0A2625206496E7857 /* SampleVase.jpg in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		80027BDF2B7EAAAC1EF7A623 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				41620D7F57D5270378BAB374 /* CirclesApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8575152EBBAAA0C16F3608A0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7F72544A926537364A9DAB83 /* ShareViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D2FB1936921BB371AFF018BC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2B7DE3B0E85E11D794FAD9D2 /* CirclesUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		60A49653DFF91B55B380F1BA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F01FC8C7A074AD028CE0EDC3 /* CirclesShare */;
+			targetProxy = B44E973A665363863A45CA47 /* PBXContainerItemProxy */;
+		};
+		6F6E52FF317A241E2CE05538 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7F13CFCF9A78ABA36942A262 /* Circles */;
+			targetProxy = 2EBE4620E0BD9A87CA25FF65 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		11734EDC205873D12801D381 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nathanfennel.circlestothemax.uitests;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Circles;
+			};
+			name = Debug;
+		};
+		24FFEA7682F33FB4AB89832D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 6;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
+				DEVELOPMENT_TEAM = EJLR2RPSV2;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 2.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = YES;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5E18D151D4C7BCB8072A1198 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nathanfennel.circlestothemax.uitests;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Circles;
+			};
+			name = Release;
+		};
+		5EF654A9B70666D0BCEC841B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = App/Circles.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nathanfennel.circlestothemax;
+				PRODUCT_NAME = Circles;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		9025953C5400D7FFF9BD1813 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 6;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
+				DEVELOPMENT_TEAM = EJLR2RPSV2;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 2.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = YES;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		AD4194F2451C76BDA1B84F00 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ShareExtension/ShareExtension.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ShareExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nathanfennel.circlestothemax.share;
+				PRODUCT_NAME = CirclesShare;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B340CB3622A74A02AC561EC7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ShareExtension/ShareExtension.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ShareExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nathanfennel.circlestothemax.share;
+				PRODUCT_NAME = CirclesShare;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		E7568211344C269DF419041F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = App/Circles.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nathanfennel.circlestothemax;
+				PRODUCT_NAME = Circles;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5154CCB0009C347BE3B99881 /* Build configuration list for PBXNativeTarget "Circles" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E7568211344C269DF419041F /* Debug */,
+				5EF654A9B70666D0BCEC841B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		66B7F25794744D939AFF4333 /* Build configuration list for PBXProject "Circles" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				24FFEA7682F33FB4AB89832D /* Debug */,
+				9025953C5400D7FFF9BD1813 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		90F9C6DDC17D5C2573004630 /* Build configuration list for PBXNativeTarget "CirclesShare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AD4194F2451C76BDA1B84F00 /* Debug */,
+				B340CB3622A74A02AC561EC7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B1E069EAAFEF1D006AA7471E /* Build configuration list for PBXNativeTarget "CirclesUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				11734EDC205873D12801D381 /* Debug */,
+				5E18D151D4C7BCB8072A1198 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		08FFEF178209370BE58F610B /* XCLocalSwiftPackageReference "Packages/CirclesPlatform" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/CirclesPlatform;
+		};
+		2F2469C5E7962C6C5DBB5AE6 /* XCLocalSwiftPackageReference "Packages/CirclesInbox" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/CirclesInbox;
+		};
+		53D65C4BE3484DF7A978CB2C /* XCLocalSwiftPackageReference "Packages/CirclesContent" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/CirclesContent;
+		};
+		58971DC4BE1BE03D74C2799D /* XCLocalSwiftPackageReference "Packages/CirclesRender" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/CirclesRender;
+		};
+		77C211ABD68563129842E344 /* XCLocalSwiftPackageReference "Packages/CirclesModel" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/CirclesModel;
+		};
+		82E3872CF3E2E73A084208AF /* XCLocalSwiftPackageReference "Packages/CirclesCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/CirclesCore;
+		};
+		ABE4F0935C2C64DCE2897004 /* XCLocalSwiftPackageReference "Packages/CirclesCanvas" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/CirclesCanvas;
+		};
+		B21B4B095570D6DBEA97BB85 /* XCLocalSwiftPackageReference "Packages/FeatureSources" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/FeatureSources;
+		};
+		CB7E9148C08CCE66B7BCD1C6 /* XCLocalSwiftPackageReference "Packages/FeatureGuess" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/FeatureGuess;
+		};
+		D9D3558490C2F4C6A9B0ACB6 /* XCLocalSwiftPackageReference "Packages/CirclesSound" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/CirclesSound;
+		};
+		DFA9D3FEF4480032EBA0A23E /* XCLocalSwiftPackageReference "Packages/CirclesCamera" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/CirclesCamera;
+		};
+		E10B54E28139628EBFB9DA58 /* XCLocalSwiftPackageReference "Packages/FeaturePlay" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/FeaturePlay;
+		};
+		E52EBE2C4AA88ED143B217E8 /* XCLocalSwiftPackageReference "Packages/FeatureShare" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/FeatureShare;
+		};
+		EAE00B7ACDB6C099C232F6E3 /* XCLocalSwiftPackageReference "Packages/FeatureHome" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/FeatureHome;
+		};
+		F8E9785AA958DB59CCBC67EB /* XCLocalSwiftPackageReference "Packages/CirclesExport" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/CirclesExport;
+		};
+		FF6E22FB40F3A08C835DE2A9 /* XCLocalSwiftPackageReference "Packages/CirclesMedia" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/CirclesMedia;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		01D8D2555EE7B6045EEA5FAA /* FeatureShare */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FeatureShare;
+		};
+		11F0D4CBE14EA45050685999 /* CirclesInbox */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CirclesInbox;
+		};
+		126E0C4C0DF259C542F669BB /* CirclesCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CirclesCore;
+		};
+		16CB236303D31338206A7D6F /* FeatureGuess */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FeatureGuess;
+		};
+		173480A18A7A86FEED22F37E /* FeatureSources */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FeatureSources;
+		};
+		522BE9DFBD598B7710877E0D /* CirclesSound */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CirclesSound;
+		};
+		536C66BEA759DC8B03E32AEB /* CirclesModel */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CirclesModel;
+		};
+		6517DFD9FB86C6EF07454706 /* FeaturePlay */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FeaturePlay;
+		};
+		6C8D9E259EBE6E7451382669 /* FeatureHome */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FeatureHome;
+		};
+		703460A3ABC1AC4637B847F2 /* CirclesPlatform */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CirclesPlatform;
+		};
+		76FB06BC6496606E192C00A5 /* CirclesInbox */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CirclesInbox;
+		};
+		E60E63B7BA75A81451A04DF2 /* CirclesContent */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CirclesContent;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 0FDEDFCD41F2640DD8D6C92D /* Project object */;
+}

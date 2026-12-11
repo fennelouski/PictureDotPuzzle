@@ -2,33 +2,47 @@
   "name": "Circles to the Max",
   "apple_id": "1071902904",
   "bundle_id": "com.nathanfennel.circlestothemax",
-  "platform": "iOS",
-  "version": "1.1",
-  "build": "4",
-  "subtitle": "Turn photos into circle art",
+  "share_extension_bundle_id": "com.nathanfennel.circlestothemax.share",
+  "app_group": "group.com.nathanfennel.circlestothemax",
+  "platforms": ["iOS 18+", "iPadOS 18+", "Mac Catalyst (macOS 15+)"],
+  "version": "2.0",
+  "build": "6",
+  "status": "Draft written during the 2.0 rebuild on 2026-12-11. Not uploaded or submitted. Every claim below must be checked against Release/VALIDATION.md before use.",
+  "subtitle": "Reveal photos dot by dot",
   "primary_category": "Photo & Video",
-  "secondary_category": "Entertainment",
-  "description": "Reveal your photos one circle at a time. Touch and drag across the canvas to divide large circles into smaller details, then adjust the shape of new circles with the slider.\n\nChoose a photo or start with a sample image. Watch an automatic reveal, pause it to add your own touches, reset the canvas, and share your artwork as an image.\n\nSet your preferred appearance and animation timing. Photos are processed on your device, with no account or subscription. Artwork is temporary until you share it; returning home resets the canvas.",
-  "keywords": "circle,photo,art,pixel,mosaic,image,creative,shape,reveal",
+  "secondary_category": "Games",
+  "description": "A picture hides behind one big dot. Touch it and it splits into four. Keep going and the picture appears.\n\nPlay with your own photos, the camera, a video, a web link, emoji or a Memoji sticker. Pick a shape for the dots: circles, hearts, stars, hexagons, drops and more. Change the look with glossy, neon, outline, halftone and paper styles.\n\nJourneys chain pictures together. Finish one and its dots melt into the next. Guess the emoji hides an emoji behind the dots, and the fewer you split before naming it, the more you score.\n\nShare the reveal as a video sized for Reels, Stories, TikTok and Shorts, as a feed post, as a GIF for Messages, or as a still picture. Videos carry the popping sounds of your own reveal.\n\nCircles reads a photo's date, place, camera and depth to suggest a shape, a style or a reveal order. Photos stay on your device. There is no account, no ads and no tracking.",
+  "keywords": "circle,dots,photo,reveal,mosaic,emoji,puzzle,relax,art,video,gif,pixel",
   "support_url": "https://nathanfennel.com/contact",
   "privacy_url": "https://nathanfennel.com/circles-to-the-max/privacy.html",
-  "whats_new": "New home and settings screens, updated photo handling, and fixes for circle colors, animation, sharing and current iOS builds.",
-  "review_notes": "No sign-in or paid unlock. Open Canvas to try a bundled sample or choose a photo with the system photo picker. Touch or drag to subdivide circles. Use the slider for the shape of new circles, Play/Pause for automated detail, Reset to begin again and Share to export. Home requests confirmation before clearing the canvas. Settings controls real animation timing and appearance. No server is required.",
+  "whats_new": "Rebuilt from the ground up. New shapes and styles, journeys that morph from one picture to the next, Guess the emoji, camera and video sources, emoji and Memoji pictures, sharing as video, GIF or picture in social sizes, a share extension for photos and links, iPhone Duo layouts and a Mac version.",
+  "review_notes": "No sign-in or purchase. Play starts a built-in journey made of emoji and drawn artwork, so no photo access is needed to try the app. Touch or drag on the canvas to split dots. The camera screen needs a device with a camera; on a Mac or Simulator without one it says so and offers a photo instead. The share extension accepts images and web links, stores them in the App Group container and the app imports them when it opens. Pasting or sharing a web link downloads that picture from its website with URLSession; nothing else is sent anywhere.",
   "data_handling": [
-    "Selected photos and rendered canvas remain on device and in memory.",
-    "System sharing exports an image only when chosen by the user.",
-    "No developer backend, account, advertising, analytics, IAP or cloud sync.",
-    "UserDefaults stores appearance and animation settings."
+    "Photos, camera frames, videos and saved pieces stay on the device (Application Support and the App Group inbox).",
+    "A web link the user pastes or shares is fetched directly from that website to get its picture. No developer server exists.",
+    "Exports are written to the temporary folder and leave the app only through the system share sheet, Save to Photos or Save to Files, each started by the user.",
+    "UserDefaults stores settings and play statistics.",
+    "No account, analytics, advertising, purchases or tracking."
   ],
+  "privacy_manifest": "App: UserDefaults CA92.1, file timestamps C617.1. Share extension has its own manifest.",
+  "usage_strings": {
+    "NSCameraUsageDescription": "Circles uses the camera to turn what you see into dots. Nothing leaves your device.",
+    "NSPhotoLibraryAddUsageDescription": "Circles saves the pictures and videos you export to your photo library."
+  },
   "age_rating_source_review": {
     "mature_content": false,
     "public_ugc_chat": false,
     "gambling": false,
     "ads": false,
     "unrestricted_browser": false,
-    "samples": "One original generated floral still-life image; no legacy sample JPGs are bundled.",
-    "note": "Source findings inform the actual Apple questionnaire; no final rating attestation by source agent."
+    "samples": "Built-in pictures are emoji drawn with the system emoji font and artwork drawn in code. One generated still life (App/Resources/SampleVase.jpg, provenance in SAMPLE_IMAGE_PROVENANCE.md) ships for demos.",
+    "note": "The link importer fetches a single picture from a URL the user supplies. It is not a browser."
   },
-  "content_rights_limit": "Build 4 replaces the eight legacy sample JPGs with one newly generated still-life image. Historical sample authorship remains undocumented, but those files are excluded from this build.",
-  "validation_limit": "Signed archive/headless checks are separate from required native workflows, screenshots and upload."
+  "screenshot_sizes": {
+    "iphone_6_9": "1320 x 2868",
+    "ipad_13": "2064 x 2752",
+    "iphone_duo_outer": "1398 x 2034",
+    "iphone_duo_inner": "2007 x 2853",
+    "note": "Duo screenshots are optional now and required from April 2027 per Apple's screenshot specifications."
+  }
 }

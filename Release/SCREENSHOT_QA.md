@@ -1,12 +1,22 @@
-# Native verification and screenshot plan
+# Native verification and screenshot plan for 2.0
 
-Use the actual Circles 1.1 build 4 on current iPhone and iPad. Do not use a drawing, prototype, older build or screenshot overlay as application evidence.
+Use the actual Circles 2.0 build on current hardware. Simulator captures in
+`Release/verification-2026-12-11/` are development evidence, not store screenshots.
 
-1. Open Home and Settings. Confirm real controls, readable Dynamic Type, persistent light/dark/system choice and animation changes after relaunch. Capture Home and Settings after their controls have been exercised.
-2. Choose Photo from Home. Cancel once, then select a photo the user owns. Check centered crop and orientation. Start the canvas and touch/drag over several regions. Capture the actual partially subdivided photo artwork with the toolbar visible.
-3. Move the shape slider, divide more circles, and observe that new circles use the chosen shape. Capture this distinct state. Return to Home only after sharing or intentionally accepting the clear warning.
-4. Run automatic reveal, pause, restart and reset. Confirm no old animation modifies a reset/new canvas. Check every toolbar control remains usable and Home exits safely. Capture actual completed or nearly completed artwork.
-5. Share the generated image. Verify exported image content matches the canvas. Test Save Image permission approval and denial if the activity is available. Inspect the saved/shared artifact, then return without sending messages to other people.
-6. Repeat representative canvas actions on iPad portrait/landscape and split view, and with VoiceOver and Reduce Motion. Use the current ASC device-size slots and actual supported display dimensions when capturing screenshots.
+1. Home: Play is visible without scrolling on the smallest phone. Open each source: Photos, Camera,
+   Emoji, Link, Video, Files, Paste.
+2. Play: touch and drag to split dots, change shape and style, open More, run the automatic reveal,
+   finish a picture, let a journey morph to the next one, start over.
+3. Share: export each video size, the GIF and a picture. Open the file in the target app
+   (Instagram, TikTok, Messages) and confirm it fills the frame and plays with sound.
+4. Camera on a device: live dots, lens switch, shutter. Deny permission once and check the message.
+5. Share extension: share a photo and a web link from Safari and Photos into Circles.
+6. Guess the emoji: play five rounds, check the result card and its share text.
+7. iPhone Duo: closed portrait and landscape, open portrait and landscape, half-folded like a book
+   and like a laptop. The canvas must stay on one side of the fold. Fold and unfold mid-reveal and
+   confirm nothing resets.
+8. iPad split view and Mac window resizing. Pointer hover reveal on Mac.
+9. VoiceOver, largest text size, Reduce Motion, dark mode.
 
-Screenshots must show the finished app with real state reached through these operations. A valid build and headless checks do not establish that these UI checks passed.
+Store screenshot sizes are listed in `metadata-draft.json`. iPhone Duo sets are optional now and
+required from April 2027.
