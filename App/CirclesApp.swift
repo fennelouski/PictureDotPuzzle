@@ -67,7 +67,7 @@ struct RootView: View {
         .preferredColorScheme(colorScheme)
         .debugCanvasSize()
         .onOpenURL { url in Task { await router.handle(url: url) } }
-        .onChange(of: scenePhase) { _, phase in
+        .onChange(of: scenePhase, initial: true) { _, phase in
             switch phase {
             case .active: Task { await router.openInbox() }
             case .background: library.flush()

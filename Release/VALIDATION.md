@@ -1,7 +1,6 @@
 # Circles 2.0: what was built and what was checked
 
-Written 2026-12-11 after the rebuild session. Nothing is committed, uploaded or submitted. The work
-sits uncommitted on branch `circles-2`.
+Historical evidence written 2026-12-11 after the rebuild session. At that time the work was not committed, uploaded or submitted. The rebuild subsequently became commit `6cf2df99c02ca758c8a622c77f5862fb6caa21d2` on both remote main and master. The checks below describe that exact earlier source state, not the January successor.
 
 ## What changed
 
@@ -76,3 +75,15 @@ Launch arguments that work in any build:
 - `-CirclesSimulatedFold book|bookFlat|laptop|laptopFlat` and `-CirclesSimulatedHinge <degrees>`.
 
 `scripts/screenshots.sh <dir>` captures the main screens on every `Circles ...` simulator.
+
+
+## January source successor (December 29, 2026)
+
+- Removed the unsupported Share extension responder-chain application launch; explicit Done and the inbox handoff are now the supported flow. Require app-extension-safe APIs in the generated and checked-in Debug/Release configuration. Initial scene activation checks the inbox, with a guard against duplicate concurrent drains.
+- Refuse credential-bearing picture links in both the App Group/deep link parser and actual network transport validator, including redirect destinations. Existing valid encoded path/query and plain public link behavior preserved. Link/camera disclosure text and metadata now match source behavior.
+- Added `testStoreGallery` for real app interactions, full-display attachments, and an export result; updated the current Required Device Sizes and 2.3.3 replacement protocol. This new UI test has only been syntax-parsed, not run; no new screenshots are claimed.
+- Existing public privacy URL responded HTTP 200 on this date but only described the old, in-memory workflow. A release-matched draft is included under `Release/privacy-2.0-draft.html`; it is not deployed.
+
+Actual checks on the January successor: CirclesInbox Swift package **18/18** tests pass (including credentialed/encoded links and shared inbox). Direct Swift harness against the production `RemoteImageFetcher` **15/15** URL/redirect cases pass with no network request started. Swift frontend syntax checks of app, extension, routing, link view and the new UI test passed; six privacy/entitlement/info plists parse, camera source/metadata agree, both extension configurations require safe API use, `git diff --check` passes. These are source/host checks, not a native release archive or mounted device verification. No large simulator/native build was started while Studio storage approached the user's 40 GB floor.
+
+Still required: exact signed 2.0 archive and live App Store build-number readback; existing approved App Group and both targets' matching distribution profiles; physical camera permission and share inbox across foreground/cold launch; current source UI test/gallery on required native iPhone/iPad sizes and visual review; publish and read back version-matched public privacy policy; select/sign/upload and submit only when separately authorized. Do not lose old app data by uninstalling; original predecessor worktree remains untouched.

@@ -261,6 +261,16 @@ final class RemoteImageFetcherTests: XCTestCase {
         XCTAssertEqual(RemoteImageFetcher.upgraded(url("http://example.com:8080/a")).absoluteString, "https://example.com:8080/a")
     }
 
+    func testCredentialedURLIsRefusedBeforeTransport() async {
+        // No matching URLProtocol route; .unsupportedLink proves validation rejects it before fetch.
+        for link in ["https://name:password@example.com/a.png", "https://name@example.com/a.png",
+                     "https://name%40other.example@example.com/a.png", "https://@example.com/a.png"] {
+            await assertFails(.unsupportedLink, link)
+        }
+        // Preserve ordinary query parameters and escaped @ signs in the path.
+        XCTAssertNoThrow(try RemoteImageFetcher.validate(url("https://example.com/a%40b.png?name=user%40site.example")))
+    }
+
     func testRedirectGuardRefusesUnsafeHops() throws {
         let task = URLSession.shared.dataTask(with: url("https://site.test/"))
         let response = try XCTUnwrap(HTTPURLResponse(url: url("https://site.test/"), statusCode: 302, httpVersion: nil, headerFields: nil))
@@ -271,6 +281,7 @@ final class RemoteImageFetcherTests: XCTestCase {
             return result != nil
         }
         XCTAssertTrue(follows("https://cdn.site.test/a.png"))
+        XCTAssertFalse(follows("https://name:password@cdn.site.test/a.png"))
         XCTAssertFalse(follows("https://127.0.0.1/a.png"))
         XCTAssertFalse(follows("https://[fe80::1]/a.png"))
         XCTAssertFalse(follows("file:///etc/passwd"))

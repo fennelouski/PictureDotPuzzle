@@ -257,6 +257,16 @@ final class CirclesLinkTests: XCTestCase {
         XCTAssertFalse(CirclesLink.isWebLink(URL(string: "https://example.com/" + String(repeating: "a", count: 2029))!))
     }
 
+    func testCredentialedWebLinksAreRefused() throws {
+        for string in ["https://name:password@example.com/a.png", "https://name@example.com/a.png",
+                       "https://name%40other.example@example.com/a.png", "https://@example.com/a.png"] {
+            let url = try XCTUnwrap(URL(string: string, encodingInvalidCharacters: false))
+            XCTAssertFalse(CirclesLink.isWebLink(url))
+            XCTAssertNil(CirclesLink.parse(CirclesLink.importLink(url)))
+        }
+        XCTAssertTrue(CirclesLink.isWebLink(URL(string: "https://example.com/a.png?name=user%40site.example")!))
+    }
+
     func testMisleadingHostsAreRefused() throws {
         // Percent-encoded hosts that decode to a newline, a space, a NUL, a slash, a text direction override
         // and an interface name: nothing a picture is served from, only ways to mislead whoever reads the host.

@@ -4,29 +4,33 @@
   "bundle_id": "com.nathanfennel.circlestothemax",
   "share_extension_bundle_id": "com.nathanfennel.circlestothemax.share",
   "app_group": "group.com.nathanfennel.circlestothemax",
-  "platforms": ["iOS 18+", "iPadOS 18+", "Mac Catalyst (macOS 15+)"],
+  "platforms": [
+    "iOS 18+",
+    "iPadOS 18+",
+    "Mac Catalyst (macOS 15+)"
+  ],
   "version": "2.0",
   "build": "6",
-  "status": "Draft written during the 2.0 rebuild on 2026-12-11. Not uploaded or submitted. Every claim below must be checked against Release/VALIDATION.md before use.",
+  "status": "January source draft; not uploaded or submitted. The 2026-12-11 build/QA evidence is historical. New source changes require signed-device and current-screenshot qualification.",
   "subtitle": "Reveal photos dot by dot",
   "primary_category": "Photo & Video",
   "secondary_category": "Games",
-  "description": "A picture hides behind one big dot. Touch it and it splits into four. Keep going and the picture appears.\n\nPlay with your own photos, the camera, a video, a web link, emoji or a Memoji sticker. Pick a shape for the dots: circles, hearts, stars, hexagons, drops and more. Change the look with glossy, neon, outline, halftone and paper styles.\n\nJourneys chain pictures together. Finish one and its dots melt into the next. Guess the emoji hides an emoji behind the dots, and the fewer you split before naming it, the more you score.\n\nShare the reveal as a video sized for Reels, Stories, TikTok and Shorts, as a feed post, as a GIF for Messages, or as a still picture. Videos carry the popping sounds of your own reveal.\n\nCircles reads a photo's date, place, camera and depth to suggest a shape, a style or a reveal order. Photos stay on your device. There is no account, no ads and no tracking.",
+  "description": "A picture hides behind one big dot. Touch it and it splits into four. Keep going and the picture appears.\n\nPlay with your own photos, the camera, a video, a web link, emoji or a Memoji sticker. Pick a shape for the dots: circles, hearts, stars, hexagons, drops and more. Change the look with glossy, neon, outline, halftone and paper styles.\n\nJourneys chain pictures together. Finish one and its dots melt into the next. Guess the emoji hides an emoji behind the dots, and the fewer you split before naming it, the more you score.\n\nShare the reveal as a video sized for Reels, Stories, TikTok and Shorts, as a feed post, as a GIF for Messages, or as a still picture. Videos carry the popping sounds of your own reveal.\n\nCircles reads a photo's date, place, camera and depth to suggest a shape, a style or a reveal order. Artwork is processed on your device; you choose what to export or share. Links you open download pictures from their websites. There is no account, no ads and no tracking.",
   "keywords": "circle,dots,photo,reveal,mosaic,emoji,puzzle,relax,art,video,gif,pixel",
   "support_url": "https://nathanfennel.com/contact",
   "privacy_url": "https://nathanfennel.com/circles-to-the-max/privacy.html",
   "whats_new": "Rebuilt from the ground up. New shapes and styles, journeys that morph from one picture to the next, Guess the emoji, camera and video sources, emoji and Memoji pictures, sharing as video, GIF or picture in social sizes, a share extension for photos and links, iPhone Duo layouts and a Mac version.",
-  "review_notes": "No sign-in or purchase. Play starts a built-in journey made of emoji and drawn artwork, so no photo access is needed to try the app. Touch or drag on the canvas to split dots. The camera screen needs a device with a camera; on a Mac or Simulator without one it says so and offers a photo instead. The share extension accepts images and web links, stores them in the App Group container and the app imports them when it opens. Pasting or sharing a web link downloads that picture from its website with URLSession; nothing else is sent anywhere.",
+  "review_notes": "No sign-in or purchase. From Home choose Play to reveal built-in emoji and drawn artwork without photo access. Touch or drag on the canvas to split dots. The camera screen needs a device with a camera; without one it offers another source. In the system share sheet choose Circles to add photos or a web link, tap Done, then open Circles. The shared inbox is read on launch and foreground. Link import requests a picture from the linked website or the image advertised by that page; the photos in your library are not uploaded. No developer server or tracking. Tap Share on the reveal, choose a format and tap Export to create artwork locally.",
   "data_handling": [
-    "Photos, camera frames, videos and saved pieces stay on the device (Application Support and the App Group inbox).",
-    "A web link the user pastes or shares is fetched directly from that website to get its picture. No developer server exists.",
-    "Exports are written to the temporary folder and leave the app only through the system share sheet, Save to Photos or Save to Files, each started by the user.",
-    "UserDefaults stores settings and play statistics.",
+    "Selected photos and imported picture bytes, including their original metadata, saved pieces, settings and play statistics may be kept locally in Application Support or the App Group inbox.",
+    "The camera and selected video frames are processed locally. The app can export video with locally synthesized popping sounds.",
+    "A pasted or shared web link is fetched directly from that website and sometimes its image host. Those sites receive the requested URL and ordinary connection metadata; Circles has no developer-operated upload or tracking service.",
+    "Exports are written to the temporary folder and leave the app through system sharing or a user-selected destination. A shared copy or device backup may persist separately.",
     "No account, analytics, advertising, purchases or tracking."
   ],
   "privacy_manifest": "App: UserDefaults CA92.1, file timestamps C617.1. Share extension has its own manifest.",
   "usage_strings": {
-    "NSCameraUsageDescription": "Circles uses the camera to turn what you see into dots. Nothing leaves your device.",
+    "NSCameraUsageDescription": "Circles uses the camera to turn what you see into dots. You choose whether to save or share the artwork.",
     "NSPhotoLibraryAddUsageDescription": "Circles saves the pictures and videos you export to your photo library."
   },
   "age_rating_source_review": {
@@ -39,10 +43,11 @@
     "note": "The link importer fetches a single picture from a URL the user supplies. It is not a browser."
   },
   "screenshot_sizes": {
-    "iphone_6_9": "1320 x 2868",
-    "ipad_13": "2064 x 2752",
+    "iphone_dynamic_island_medium": "1206 x 2622 or 1179 x 2556 (portrait); required by current Apple screenshot specifications",
+    "iphone_dynamic_island_large": "1320 x 2868 or 1290 x 2796 or 1260 x 2736 (portrait; additional size)",
+    "ipad_13": "2064 x 2752 or 2048 x 2732 (portrait; required)",
     "iphone_duo_outer": "1398 x 2034",
     "iphone_duo_inner": "2007 x 2853",
-    "note": "Duo screenshots are optional now and required from April 2027 per Apple's screenshot specifications."
+    "note": "Keep exact native pixels. Duo screenshots required from April 2027 for iOS 27.1 SDK or later. No alpha; majority must show real use (2.3.3), never upload contact sheets or simulated fold screens."
   }
 }

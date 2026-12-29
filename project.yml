@@ -77,7 +77,7 @@ targets:
           - UIInterfaceOrientationPortraitUpsideDown
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
-        NSCameraUsageDescription: Circles uses the camera to turn what you see into dots. Nothing leaves your device.
+        NSCameraUsageDescription: Circles uses the camera to turn what you see into dots. You choose whether to save or share the artwork.
         NSPhotoLibraryAddUsageDescription: Circles saves the pictures and videos you export to your photo library.
         CFBundleURLTypes:
           - CFBundleURLName: com.nathanfennel.circlestothemax
@@ -117,6 +117,7 @@ targets:
         PRODUCT_NAME: CirclesShare
         INFOPLIST_FILE: ShareExtension/Info.plist
         CODE_SIGN_ENTITLEMENTS: ShareExtension/ShareExtension.entitlements
+        APPLICATION_EXTENSION_API_ONLY: YES
         GENERATE_INFOPLIST_FILE: NO
         SKIP_INSTALL: YES
   CirclesUITests:

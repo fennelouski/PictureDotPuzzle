@@ -26,6 +26,55 @@ final class CirclesUITests: XCTestCase {
         Int((canvas.value as? String ?? "").prefix { $0.isNumber }) ?? -1
     }
 
+    /// Store gallery: run by itself on a clean, dedicated screenshot simulator at a required native size.
+    /// Real app flow only: no demo route, simulated fold, marketing artwork, or generated UI.
+    @MainActor
+    func testStoreGallery() {
+        XCUIDevice.shared.orientation = .portrait
+        let app = launch("-autoAdvance", "NO")
+        let play = app.buttons["Play"].firstMatch
+        XCTAssertTrue(play.waitForExistence(timeout: 15), "Use a clean dedicated simulator with no saved pieces")
+        func capture(_ name: String) {
+            XCTAssertEqual(app.state, .runningForeground)
+            let attachment = XCTAttachment(screenshot: XCUIDevice.shared.screenshot())
+            attachment.name = name
+            attachment.lifetime = .keepAlways
+            add(attachment)
+        }
+        capture("store-01-home")
+        play.tap()
+        let canvas = app.descendants(matching: .any)["Picture canvas"].firstMatch
+        XCTAssertTrue(canvas.waitForExistence(timeout: 15))
+        XCTAssertEqual(percent(canvas), 0)
+        canvas.tap()
+        let afterTap = percent(canvas)
+        XCTAssertGreaterThan(afterTap, 0)
+        for row in stride(from: 0.15, through: 0.85, by: 0.14) {
+            let start = canvas.coordinate(withNormalizedOffset: CGVector(dx: 0.08, dy: row))
+            let end = canvas.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: row + 0.05))
+            start.press(forDuration: 0.05, thenDragTo: end)
+        }
+        XCTAssertGreaterThan(percent(canvas), afterTap)
+        capture("store-02-reveal")
+        app.buttons["Squircle"].firstMatch.tap()
+        app.buttons["Glossy"].firstMatch.tap()
+        capture("store-03-shape-style")
+        app.buttons["Finish"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Next picture"].firstMatch.waitForExistence(timeout: 20))
+        capture("store-04-finished")
+        app.buttons["Share"].firstMatch.tap()
+        let export = app.buttons["Export"].firstMatch
+        XCTAssertTrue(export.waitForExistence(timeout: 15))
+        capture("store-05-share")
+        if !export.isHittable { app.swipeUp() }
+        export.tap()
+        let another = app.buttons["Export another"].firstMatch
+        var found = another.waitForExistence(timeout: 240)
+        if !found { app.swipeUp(); found = another.waitForExistence(timeout: 10) }
+        XCTAssertTrue(found, "Capture the real export result, not a composed mockup")
+        capture("store-06-exported")
+    }
+
     @MainActor
     func testHomeShowsPlayAndSources() {
         let app = launch()

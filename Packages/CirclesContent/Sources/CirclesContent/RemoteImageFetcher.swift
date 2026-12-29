@@ -221,7 +221,17 @@ public final class RemoteImageFetcher: Sendable {
     static func validate(_ url: URL) throws {
         guard isWeb(url), let host = url.host(percentEncoded: false), !host.isEmpty else { throw RemoteImageError.unsupportedLink }
         if isBlockedHost(host) { throw RemoteImageError.blockedAddress }
+        // Never allow URLs containing credentials. This also covers image URLs found on a page
+        // and each redirect, before URLSession can construct a credentialed request.
+        guard let parts = URLComponents(url: url, resolvingAgainstBaseURL: true),
+              parts.user == nil, parts.password == nil,
+              host.rangeOfCharacter(from: forbiddenInHost) == nil
+        else { throw RemoteImageError.unsupportedLink }
     }
+
+    private static let forbiddenInHost = CharacterSet.whitespacesAndNewlines
+        .union(.controlCharacters)
+        .union(CharacterSet(charactersIn: "/\\?#@%"))
 
     /// The https form of an http URL.
     static func upgraded(_ url: URL) -> URL {

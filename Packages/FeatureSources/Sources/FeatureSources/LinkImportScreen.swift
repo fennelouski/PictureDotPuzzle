@@ -49,7 +49,7 @@ public struct LinkImportScreen: View {
                     if router.isImporting {
                         ProgressView("Getting picture")
                     }
-                    Text("Circles downloads the picture from that website. Nothing else is sent.")
+                    Text("Circles gets the picture from the linked website, which receives the request. Your photos are not uploaded.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }

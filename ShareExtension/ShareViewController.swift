@@ -11,7 +11,6 @@ final class ShareViewController: UIViewController {
     private var state = ShareState.working { didSet { host.rootView = makeView() } }
     private lazy var host = UIHostingController(rootView: makeView())
     private var importTask: Task<Void, Never>?
-    private var isOpening = false
     private var isFinished = false
 
     override func viewDidLoad() {
@@ -42,7 +41,6 @@ final class ShareViewController: UIViewController {
     private func makeView() -> ShareView {
         ShareView(
             state: state,
-            open: { [weak self] in self?.openApp() },
             close: { [weak self] in self?.finish() }
         )
     }
@@ -57,23 +55,8 @@ final class ShareViewController: UIViewController {
         let partial = summary.failure.map { $0 > .unsupported } ?? false
         state = .done(detail: partial ? "Some items could not be added." : nil)
         UIAccessibility.post(notification: .screenChanged, argument: nil)
-        // Leave the sheet up for people who need longer to reach the buttons.
-        guard !UIAccessibility.isVoiceOverRunning, !UIAccessibility.isSwitchControlRunning else { return }
-        Task { [weak self] in
-            try? await Task.sleep(for: .seconds(4))
-            self?.finish()
-        }
-    }
-
-    /// Opens the app on its inbox. Extensions have no `UIApplication.shared`, so find the
-    /// application object on the responder chain and use the modern open call.
-    private func openApp() {
-        guard !isFinished, !isOpening else { return }
-        isOpening = true
-        var responder: UIResponder? = self
-        while let current = responder, !(current is UIApplication) { responder = current.next }
-        guard let application = responder as? UIApplication else { return finish() }
-        application.open(CirclesLink.inbox, options: [:]) { [weak self] _ in self?.finish() }
+        // Leave the success message up until the user finishes. A Share extension
+        // does not launch its containing app; the shared inbox is read when Circles opens.
     }
 
     /// Ends the request exactly once: completed after a successful add, cancelled otherwise.
@@ -97,7 +80,6 @@ private enum ShareState: Equatable {
 
 private struct ShareView: View {
     let state: ShareState
-    let open: () -> Void
     let close: () -> Void
 
     var body: some View {
@@ -116,12 +98,14 @@ private struct ShareView: View {
                 if let detail {
                     Text(detail).font(.subheadline).foregroundStyle(.secondary)
                 }
-                Button(action: open) {
-                    Text("Open Circles").frame(maxWidth: 260)
+                Text("Open Circles to reveal your pictures.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                Button(action: close) {
+                    Text("Done").frame(maxWidth: 260)
                 }
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
-                Button("Done", action: close)
             case .failed(let reason):
                 Image(systemName: "exclamationmark.circle.fill")
                     .font(.system(size: 52))

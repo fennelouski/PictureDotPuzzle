@@ -97,6 +97,7 @@ public final class AppRouter {
     /// True while pictures are being imported or downloaded.
     public var isImporting = false
 
+    @ObservationIgnored private var isDrainingInbox = false
     @ObservationIgnored private let settings: AppSettings
     @ObservationIgnored private let library: Library
 
@@ -154,10 +155,17 @@ public final class AppRouter {
     /// Plays whatever the share extension left in the shared inbox.
     public func openInbox() async {
         // Called every time the app becomes active, so do nothing visible when the inbox is empty.
-        guard !SharedInbox.preferred().pending().isEmpty else { return }
+        // A cold-start phase callback, an explicit inbox URL and a foreground transition can overlap.
+        guard !isDrainingInbox else { return }
+        let inbox = SharedInbox.preferred()
+        guard !inbox.pending().isEmpty else { return }
+        isDrainingInbox = true
         isImporting = true
-        defer { isImporting = false }
-        let result = await PictureLoader.drainInbox()
+        defer {
+            isDrainingInbox = false
+            isImporting = false
+        }
+        let result = await PictureLoader.drainInbox(inbox)
         playImported(result.items, failed: result.failed)
     }
 

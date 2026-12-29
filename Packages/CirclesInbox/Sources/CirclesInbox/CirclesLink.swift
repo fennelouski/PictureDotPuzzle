@@ -58,6 +58,8 @@ public enum CirclesLink {
     /// True for an http or https URL with a host that is no longer than `maxLinkLength`.
     public static func isWebLink(_ url: URL) -> Bool {
         guard let scheme = url.scheme?.lowercased(), scheme == "http" || scheme == "https",
+              let parts = URLComponents(url: url, resolvingAgainstBaseURL: true),
+              parts.user == nil, parts.password == nil,
               let host = url.host(percentEncoded: false), !host.isEmpty,
               host.rangeOfCharacter(from: forbiddenInHost) == nil
         else { return false }
