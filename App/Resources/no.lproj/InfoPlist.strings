@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Circles to the Max";
+"Image" = "Bilde";
+"NSCameraUsageDescription" = "Circles bruker kameraet til å gjøre det du ser om til prikker. Du velger om du vil lagre eller dele verket.";
+"NSPhotoLibraryAddUsageDescription" = "Circles lagrer bildene og videoene du eksporterer i bildebiblioteket ditt.";

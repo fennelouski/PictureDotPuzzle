@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%lld pictures</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld paveikslėlis</string>
+			<key>few</key>
+			<string>%lld paveikslėliai</string>
+			<key>many</key>
+			<string>%lld paveikslėlių</string>
+			<key>other</key>
+			<string>%lld paveikslėlių</string>
+		</dict>
+	</dict>
+	<key>%lld points</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld taškas</string>
+			<key>few</key>
+			<string>%lld taškai</string>
+			<key>many</key>
+			<string>%lld taškų</string>
+			<key>other</key>
+			<string>%lld taškų</string>
+		</dict>
+	</dict>
+	<key>Found %lld faces</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Aptiktas %lld veidas</string>
+			<key>few</key>
+			<string>Aptikti %lld veidai</string>
+			<key>many</key>
+			<string>Aptikta %lld veidų</string>
+			<key>other</key>
+			<string>Aptikta %lld veidų</string>
+		</dict>
+	</dict>
+	<key>%lld years ago today</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Šią dieną prieš %lld metus</string>
+			<key>few</key>
+			<string>Šią dieną prieš %lld metus</string>
+			<key>many</key>
+			<string>Šią dieną prieš %lld metų</string>
+			<key>other</key>
+			<string>Šią dieną prieš %lld metų</string>
+		</dict>
+	</dict>
+	<key>%lld pictures could not be opened.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Nepavyko atverti %lld paveikslėlio.</string>
+			<key>few</key>
+			<string>Nepavyko atverti %lld paveikslėlių.</string>
+			<key>many</key>
+			<string>Nepavyko atverti %lld paveikslėlių.</string>
+			<key>other</key>
+			<string>Nepavyko atverti %lld paveikslėlių.</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

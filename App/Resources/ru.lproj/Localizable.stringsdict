@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%lld pictures</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld изображение</string>
+			<key>few</key>
+			<string>%lld изображения</string>
+			<key>many</key>
+			<string>%lld изображений</string>
+			<key>other</key>
+			<string>%lld изображения</string>
+		</dict>
+	</dict>
+	<key>%lld points</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld очко</string>
+			<key>few</key>
+			<string>%lld очка</string>
+			<key>many</key>
+			<string>%lld очков</string>
+			<key>other</key>
+			<string>%lld очка</string>
+		</dict>
+	</dict>
+	<key>Found %lld faces</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Найдено %lld лицо</string>
+			<key>few</key>
+			<string>Найдено %lld лица</string>
+			<key>many</key>
+			<string>Найдено %lld лиц</string>
+			<key>other</key>
+			<string>Найдено %lld лица</string>
+		</dict>
+	</dict>
+	<key>%lld years ago today</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Ровно %lld год назад</string>
+			<key>few</key>
+			<string>Ровно %lld года назад</string>
+			<key>many</key>
+			<string>Ровно %lld лет назад</string>
+			<key>other</key>
+			<string>Ровно %lld года назад</string>
+		</dict>
+	</dict>
+	<key>%lld pictures could not be opened.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Не удалось открыть %lld изображение.</string>
+			<key>few</key>
+			<string>Не удалось открыть %lld изображения.</string>
+			<key>many</key>
+			<string>Не удалось открыть %lld изображений.</string>
+			<key>other</key>
+			<string>Не удалось открыть %lld изображения.</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

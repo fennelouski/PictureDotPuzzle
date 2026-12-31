@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Circles to the Max";
+"Image" = "Kép";
+"NSCameraUsageDescription" = "A Circles a kamera segítségével pontokká alakítja a látványt. Ön dönt az alkotás mentéséről vagy megosztásáról.";
+"NSPhotoLibraryAddUsageDescription" = "A Circles a fotókönyvtárba menti az exportált képeket és videókat.";

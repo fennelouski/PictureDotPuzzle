@@ -16,18 +16,21 @@ public struct SettingsScreen: View {
         @Bindable var settings = settings
         NavigationStack {
             Form {
-                Section("Appearance") {
-                    Picker("Appearance", selection: $settings.appearance) {
+                Section(String(localized: "Appearance")) {
+                    let choices = Picker(String(localized: "Appearance"), selection: $settings.appearance) {
                         ForEach(AppSettings.Appearance.allCases) { Text($0.title).tag($0) }
                     }
-                    .pickerStyle(.segmented)
                     .labelsHidden()
+                    ViewThatFits(in: .horizontal) {
+                        choices.pickerStyle(.segmented).fixedSize(horizontal: true, vertical: false)
+                        choices.pickerStyle(.inline)
+                    }
                 }
 
-                Section("Sound") {
-                    Toggle("Sound", isOn: $settings.soundEnabled)
+                Section(String(localized: "Sound")) {
+                    Toggle(String(localized: "Sound"), isOn: $settings.soundEnabled)
                     Slider(value: $settings.soundVolume, in: 0...1) {
-                        Text("Volume")
+                        Text(String(localized: "Volume"))
                     } minimumValueLabel: {
                         Image(systemName: "speaker.fill").accessibilityHidden(true)
                     } maximumValueLabel: {
@@ -36,57 +39,58 @@ public struct SettingsScreen: View {
                     .disabled(!settings.soundEnabled)
                 }
 
-                Section("Haptics") {
-                    Toggle("Haptics", isOn: $settings.hapticsEnabled)
+                Section(String(localized: "Haptics")) {
+                    Toggle(String(localized: "Haptics"), isOn: $settings.hapticsEnabled)
                 }
 
                 Section {
-                    Toggle("Animation", isOn: $settings.animationsEnabled)
+                    Toggle(String(localized: "Animation"), isOn: $settings.animationsEnabled)
                 } header: {
-                    Text("Animation")
+                    Text(String(localized: "Animation"))
                 } footer: {
-                    Text("The system Reduce Motion setting is always respected.")
+                    Text(String(localized: "The system Reduce Motion setting is always respected."))
                 }
 
-                Section("Play") {
-                    Picker("Reveal order", selection: $settings.revealOrder) {
+                Section(String(localized: "Play")) {
+                    Picker(String(localized: "Reveal order"), selection: $settings.revealOrder) {
                         ForEach(RevealOrder.allCases) { Label($0.title, systemImage: $0.symbolName).tag($0) }
                     }
-                    SliderRow(title: "Automatic reveal length",
-                              valueText: "\(Int(settings.autoRevealSeconds.rounded())) seconds",
+                    SliderRow(title: String(localized: "Automatic reveal length"),
+                              valueText: CirclesText.seconds(settings.autoRevealSeconds),
                               value: $settings.autoRevealSeconds, range: 2...30, step: 1)
-                    SliderRow(title: "Finish for me at",
+                    SliderRow(title: String(localized: "Finish for me at"),
                               valueText: settings.finishThreshold.formatted(.percent.precision(.fractionLength(0))),
                               value: $settings.finishThreshold, range: 0.3...1, step: 0.05)
-                    Toggle("Auto-advance in journeys", isOn: $settings.autoAdvance)
-                    Toggle("Show suggestions", isOn: $settings.showSuggestions)
-                    Toggle("Reveal on pointer hover (Mac and iPad pointers)", isOn: $settings.hoverReveals)
-                    Toggle("Match photo proportions", isOn: $settings.matchPhotoAspect)
+                    Toggle(String(localized: "Auto-advance in journeys"), isOn: $settings.autoAdvance)
+                    Toggle(String(localized: "Show suggestions"), isOn: $settings.showSuggestions)
+                    Toggle(String(localized: "Reveal on pointer hover (Mac and iPad pointers)"), isOn: $settings.hoverReveals)
+                    Toggle(String(localized: "Match photo proportions"), isOn: $settings.matchPhotoAspect)
                 }
 
-                Section("Sharing defaults") {
-                    Toggle("Circles mark", isOn: $settings.exportWatermark)
-                    Toggle("Sound", isOn: $settings.exportSound)
-                    Toggle("End on the photo", isOn: $settings.exportEndsWithPhoto)
-                    Toggle("Caption", isOn: $settings.exportCaption)
+                Section(String(localized: "Sharing defaults")) {
+                    Toggle(String(localized: "Circles mark"), isOn: $settings.exportWatermark)
+                    Toggle(String(localized: "Sound"), isOn: $settings.exportSound)
+                    Toggle(String(localized: "End on the photo"), isOn: $settings.exportEndsWithPhoto)
+                    Toggle(String(localized: "Caption"), isOn: $settings.exportCaption)
                 }
 
-                Section("Your photos") {
-                    Text("Photos are processed on this device. Circles has no account, ads or analytics. Pasting or sharing a web link downloads that picture from its website.")
-                    Link("Privacy policy", destination: URL(string: "https://nathanfennel.com/circles-to-the-max/privacy.html")!)
-                    Link("Support", destination: URL(string: "https://nathanfennel.com/contact")!)
+                Section(String(localized: "Your photos")) {
+                    Text(String(localized: "Photos are processed on this device. Circles has no account, ads or analytics.") + " " +
+                         String(localized: "Circles gets the picture from the linked website, which receives the request. Your photos are not uploaded."))
+                    Link(String(localized: "Privacy policy"), destination: URL(string: "https://nathanfennel.com/circles-to-the-max/privacy.html")!)
+                    Link(String(localized: "Support"), destination: URL(string: "https://nathanfennel.com/contact")!)
                 }
 
-                Section("About") {
-                    LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "Unknown")
-                    Text("Original photo-to-circle canvas by Nathan Fennel.")
+                Section(String(localized: "About")) {
+                    LabeledContent(String(localized: "Version"), value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? String(localized: "Unknown"))
+                    Text(String(localized: "Original photo-to-circle canvas by Nathan Fennel."))
                 }
             }
-            .navigationTitle("Settings")
+            .navigationTitle(String(localized: "Settings"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") {
+                    Button(String(localized: "Done")) {
                         if case .settings = router.sheet { router.sheet = nil }
                         dismiss()
                     }

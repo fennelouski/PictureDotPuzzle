@@ -62,18 +62,18 @@ struct DetailStepper: View {
                                : AnyLayout(HStackLayout(spacing: CirclesMetrics.spacingS))
         layout {
             if !isCompact {
-                Text("Detail \(live.depth - LiveDots.depths.lowerBound + 1) of \(LiveDots.depths.count)")
+                Text(String(localized: "Detail") + " " + CirclesText.position(live.depth - LiveDots.depths.lowerBound + 1, LiveDots.depths.count))
                     .font(.subheadline.weight(.semibold))
                     .monospacedDigit()
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
-            CirclesIconButton(systemImage: "minus", label: "Coarser dots") { live.setDepth(live.depth - 1) }
+            CirclesIconButton(systemImage: "minus", label: String(localized: "Coarser dots")) { live.setDepth(live.depth - 1) }
                 .disabled(live.depth <= LiveDots.depths.lowerBound)
-            CirclesIconButton(systemImage: "plus", label: "Finer dots") { live.setDepth(live.depth + 1) }
+            CirclesIconButton(systemImage: "plus", label: String(localized: "Finer dots")) { live.setDepth(live.depth + 1) }
                 .disabled(live.depth >= LiveDots.depths.upperBound)
         }
         .accessibilityElement(children: .contain)
-        .accessibilityValue("Detail \(live.depth - LiveDots.depths.lowerBound + 1) of \(LiveDots.depths.count)")
+        .accessibilityValue(String(localized: "Detail") + " " + CirclesText.position(live.depth - LiveDots.depths.lowerBound + 1, LiveDots.depths.count))
     }
 }
 

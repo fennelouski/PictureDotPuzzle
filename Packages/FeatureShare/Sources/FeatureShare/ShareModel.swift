@@ -110,12 +110,12 @@ final class ShareModel {
                     photos = .saved
                 } catch {
                     photos = .idle
-                    note = "Could not save to Photos."
+                    note = String(localized: "Could not save to Photos.")
                 }
             } else {
                 photos = .idle
                 canSaveToPhotos = false
-                note = "Photos access is off. Save to Files instead."
+                note = String(localized: "Photos access is off. Save to Files instead.")
             }
             if isClosed { Self.remove(output.url) }
         }

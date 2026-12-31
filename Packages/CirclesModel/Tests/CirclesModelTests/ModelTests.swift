@@ -1,4 +1,5 @@
 import CirclesCore
+import CirclesInbox
 import CoreGraphics
 import Foundation
 import Testing
@@ -92,5 +93,62 @@ private func solidPNG() -> Data {
         #expect(router.session == nil)
         router.open(imageData: [Data("junk".utf8)])
         #expect(router.notice == "1 picture could not be opened.")
+    }
+
+    @Test func foregroundDuringInboxImportIncludesNewSharesOnce() async throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("circles-queue-\(UUID())")
+        let inbox = SharedInbox(directory: folder.appendingPathComponent("Inbox"))
+        let name = "circles-test-\(UUID())"
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defer { try? FileManager.default.removeItem(at: folder); defaults.removePersistentDomain(forName: name) }
+        let library = Library(folder: folder.appendingPathComponent("Library"), defaults: defaults)
+        let router = AppRouter(settings: AppSettings(defaults: defaults), library: library)
+        let first = try #require(URL(string: "https://example.test/first"))
+        let later = try #require(URL(string: "https://example.test/later"))
+        let offline = try #require(URL(string: "https://example.test/offline"))
+        try inbox.add(link: first)
+        var requests: [URL] = []
+        func load(_ url: URL) async throws -> SessionItem {
+            requests.append(url)
+            if url == first && requests.count == 1 {
+                // Re-enter during the suspended first link without a timer, device or network.
+                try inbox.add(link: later)
+                try inbox.add(link: offline)
+                try inbox.add(imageData: Data("bad image".utf8), fileExtension: "jpg")
+                await router.openInbox(inbox, loadLink: load)
+                await router.openInbox(inbox, loadLink: load)
+                #expect(router.isImporting)
+                #expect(router.session == nil)
+            }
+            if url == offline { throw URLError(.notConnectedToInternet) }
+            return SessionItem(title: url.lastPathComponent, source: .emoji("🌻"))
+        }
+        await router.openInbox(inbox, loadLink: load)
+        #expect(requests == [first, later, offline])
+        #expect(router.session?.items.map(\.title) == ["first", "later"])
+        #expect(router.notice == "2 pictures could not be opened.")
+        #expect(!router.isImporting)
+        #expect(inbox.pending().isEmpty)
+        #expect(try FileManager.default.contentsOfDirectory(atPath: inbox.directory.path).isEmpty)
+        let original = router.session
+        await router.openInbox(inbox, loadLink: load)
+        #expect(router.session === original)
+        #expect(requests.count == 3)
+    }
+}
+
+@Suite struct LocalizedPieceTests {
+    @Test func generatedTitlesAreResolvedAtDisplayTime() throws {
+        let piece = Piece(title: "旧标题", source: .emoji("🐶"), aspect: .square, style: RenderStyle())
+        let restored = try JSONDecoder().decode(Piece.self, from: JSONEncoder().encode(piece))
+        #expect(restored == piece)
+        #expect(restored.displayTitle == "Dog")
+        #expect(restored.title == "旧标题")
+    }
+
+    @Test func importedFilenamesAreNeverTreatedAsTranslationKeys() {
+        let filename = "Photo %@ 100% 🌄"
+        let piece = Piece(title: filename, source: .file("Imports/p.jpg"), aspect: .square, style: RenderStyle())
+        #expect(piece.displayTitle == filename)
     }
 }

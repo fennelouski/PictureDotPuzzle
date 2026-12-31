@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%lld pictures</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld obrázok</string>
+			<key>few</key>
+			<string>%lld obrázky</string>
+			<key>many</key>
+			<string>%lld obrázkov</string>
+			<key>other</key>
+			<string>%lld obrázkov</string>
+		</dict>
+	</dict>
+	<key>%lld points</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld bod</string>
+			<key>few</key>
+			<string>%lld body</string>
+			<key>many</key>
+			<string>%lld bodov</string>
+			<key>other</key>
+			<string>%lld bodov</string>
+		</dict>
+	</dict>
+	<key>Found %lld faces</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Našla sa %lld tvár</string>
+			<key>few</key>
+			<string>Našli sa %lld tváre</string>
+			<key>many</key>
+			<string>Našlo sa %lld tvárí</string>
+			<key>other</key>
+			<string>Našlo sa %lld tvárí</string>
+		</dict>
+	</dict>
+	<key>%lld years ago today</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Dnes pred %lld rokom</string>
+			<key>few</key>
+			<string>Dnes pred %lld rokmi</string>
+			<key>many</key>
+			<string>Dnes pred %lld rokmi</string>
+			<key>other</key>
+			<string>Dnes pred %lld rokmi</string>
+		</dict>
+	</dict>
+	<key>%lld pictures could not be opened.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Nepodarilo sa otvoriť %lld obrázok.</string>
+			<key>few</key>
+			<string>Nepodarilo sa otvoriť %lld obrázky.</string>
+			<key>many</key>
+			<string>Nepodarilo sa otvoriť %lld obrázkov.</string>
+			<key>other</key>
+			<string>Nepodarilo sa otvoriť %lld obrázkov.</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

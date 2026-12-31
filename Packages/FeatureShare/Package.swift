@@ -8,11 +8,15 @@ let package = Package(
     dependencies: [
         .package(path: "../CirclesCore"),
         .package(path: "../CirclesExport"),
+        .package(path: "../CirclesMedia"),
         .package(path: "../CirclesModel"),
         .package(path: "../CirclesPlatform"),
     ],
     targets: [
         .target(name: "FeatureShare", dependencies: ["CirclesCore", "CirclesExport", "CirclesModel", "CirclesPlatform"]),
+        .testTarget(name: "FeatureShareTests", dependencies: [
+            "FeatureShare", "CirclesCore", "CirclesExport", "CirclesMedia", "CirclesModel",
+        ]),
     ],
     swiftLanguageModes: [.v5]
 )

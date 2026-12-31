@@ -23,18 +23,18 @@ public struct SampleArtwork: Identifiable, Sendable {
 public enum SampleArt {
     /// Every built-in piece, in display order.
     public static let all: [SampleArtwork] = [
-        SampleArtwork(id: "sunset", title: "Sunset hills", draw: sunset),
-        SampleArtwork(id: "ridges", title: "Dusk ridges", draw: ridges),
-        SampleArtwork(id: "aurora", title: "Aurora", draw: aurora),
-        SampleArtwork(id: "rings", title: "Color rings", draw: rings),
-        SampleArtwork(id: "terrazzo", title: "Terrazzo", draw: terrazzo),
-        SampleArtwork(id: "bubbles", title: "Bubbles", draw: bubbles),
-        SampleArtwork(id: "opart", title: "Op art", draw: opArt),
-        SampleArtwork(id: "planet", title: "Ringed planet", draw: planet),
-        SampleArtwork(id: "waves", title: "Ocean waves", draw: waves),
-        SampleArtwork(id: "balloon", title: "Hot-air balloon", draw: balloon),
-        SampleArtwork(id: "rainbow", title: "Rainbow", draw: rainbow),
-        SampleArtwork(id: "flower", title: "Flower", draw: flower),
+        SampleArtwork(id: "sunset", title: String(localized: "Sunset hills"), draw: sunset),
+        SampleArtwork(id: "ridges", title: String(localized: "Dusk ridges"), draw: ridges),
+        SampleArtwork(id: "aurora", title: String(localized: "Aurora"), draw: aurora),
+        SampleArtwork(id: "rings", title: String(localized: "Color rings"), draw: rings),
+        SampleArtwork(id: "terrazzo", title: String(localized: "Terrazzo"), draw: terrazzo),
+        SampleArtwork(id: "bubbles", title: String(localized: "Bubbles"), draw: bubbles),
+        SampleArtwork(id: "opart", title: String(localized: "Op art"), draw: opArt),
+        SampleArtwork(id: "planet", title: String(localized: "Ringed planet"), draw: planet),
+        SampleArtwork(id: "waves", title: String(localized: "Ocean waves"), draw: waves),
+        SampleArtwork(id: "balloon", title: String(localized: "Hot-air balloon"), draw: balloon),
+        SampleArtwork(id: "rainbow", title: String(localized: "Rainbow"), draw: rainbow),
+        SampleArtwork(id: "flower", title: String(localized: "Flower"), draw: flower),
     ]
 
     /// Looks a piece up by id.

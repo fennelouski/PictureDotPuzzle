@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Circles to the Max";
+"Image" = "Slika";
+"NSCameraUsageDescription" = "Circles upotrebljava kameru za pretvaranje prizora u točke. Vi odlučujete hoćete li djelo spremiti ili podijeliti.";
+"NSPhotoLibraryAddUsageDescription" = "Circles sprema slike i videozapise koje izvozite u vašu fototeku.";

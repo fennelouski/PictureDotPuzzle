@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Circles to the Max";
+"Image" = "Immagine";
+"NSCameraUsageDescription" = "Circles usa la fotocamera per trasformare ciò che vedi in puntini. Decidi tu se salvare o condividere la tua creazione.";
+"NSPhotoLibraryAddUsageDescription" = "Circles salva nella libreria foto le immagini e i video che esporti.";

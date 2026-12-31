@@ -16,6 +16,14 @@ public struct PackItem: Sendable, Hashable, Identifiable, Codable {
     public let title: String
     public let kind: Kind
 
+    /// Resolve again when a saved item is opened after an app language change.
+    public var displayTitle: String {
+        switch kind {
+        case .emoji(let symbol): NSLocalizedString("emoji." + symbol, value: title, comment: "Journey picture")
+        case .sample(let id): SampleArt.artwork(id: id)?.title ?? title
+        }
+    }
+
     public init(id: String, title: String, kind: Kind) {
         self.id = id
         self.title = title
@@ -44,29 +52,29 @@ public struct JourneyPack: Sendable, Hashable, Identifiable, Codable {
 /// The journeys that ship with the app.
 public enum BuiltInPacks {
     public static let all: [JourneyPack] = [
-        pack("animal-parade", "Animal parade", "Ten friendly faces", "pawprint.fill",
+        pack("animal-parade", String(localized: "Animal parade"), String(localized: "Ten friendly faces"), "pawprint.fill",
              "🦁 Lion|🐘 Elephant|🦒 Giraffe|🦓 Zebra|🐼 Panda|🦊 Fox|🐧 Penguin|🦜 Parrot|🐢 Turtle|🐙 Octopus"),
-        pack("fruit-stand", "Fruit stand", "Fresh and colorful", "carrot.fill",
+        pack("fruit-stand", String(localized: "Fruit stand"), String(localized: "Fresh and colorful"), "carrot.fill",
              "🍎 Apple|🍊 Orange|🍋 Lemon|🍌 Banana|🍉 Watermelon|🍇 Grapes|🍓 Strawberry|🍒 Cherries|🍍 Pineapple|🥝 Kiwi"),
-        pack("deep-space", "Deep space", "Rockets, moons and a ringed planet", "moon.stars.fill",
+        pack("deep-space", String(localized: "Deep space"), String(localized: "Rockets, moons and a ringed planet"), "moon.stars.fill",
              "🚀 Rocket|🛸 Flying saucer|🪐 Ringed planet|🌍 Earth|🌕 Full moon|⭐ Star|☄️ Comet|🌌 Milky Way|sample:planet"),
-        pack("weather-report", "Weather report", "Sun, storms and snow", "cloud.sun.fill",
+        pack("weather-report", String(localized: "Weather report"), String(localized: "Sun, storms and snow"), "cloud.sun.fill",
              "☀️ Sun|⛅ Sun behind cloud|🌧️ Rain cloud|⛈️ Thunderstorm|🌈 Rainbow|❄️ Snowflake|🌪️ Tornado|⛄ Snowman|sample:rainbow"),
-        pack("garden", "Garden", "Flowers and their visitors", "leaf.fill",
+        pack("garden", String(localized: "Garden"), String(localized: "Flowers and their visitors"), "leaf.fill",
              "🌷 Tulip|🌻 Sunflower|🌹 Rose|🌸 Cherry blossom|🍄 Mushroom|🦋 Butterfly|🐝 Bee|🐞 Ladybug|🌱 Seedling|sample:flower"),
-        pack("on-the-road", "On the road", "Wheels, wings and sails", "car.fill",
+        pack("on-the-road", String(localized: "On the road"), String(localized: "Wheels, wings and sails"), "car.fill",
              "🚗 Car|🚌 Bus|🚲 Bicycle|🚂 Steam train|✈️ Airplane|⛵ Sailboat|🚁 Helicopter|🏍️ Motorcycle|sample:balloon"),
-        pack("game-night", "Game night", "Roll, aim and play", "gamecontroller.fill",
+        pack("game-night", String(localized: "Game night"), String(localized: "Roll, aim and play"), "gamecontroller.fill",
              "🎲 Dice|🧩 Puzzle piece|🎯 Bullseye|🎮 Game controller|🕹️ Joystick|♟️ Chess pawn|🃏 Joker|🎳 Bowling|🎱 Pool ball"),
-        pack("color-fields", "Color fields", "Abstract art drawn in code", "paintpalette.fill",
+        pack("color-fields", String(localized: "Color fields"), String(localized: "Abstract art drawn in code"), "paintpalette.fill",
              "sample:rings|sample:terrazzo|sample:bubbles|sample:opart|sample:aurora|sample:sunset|sample:ridges|sample:waves"),
-        pack("snack-time", "Snack time", "Pizza, popcorn and sweets", "fork.knife",
+        pack("snack-time", String(localized: "Snack time"), String(localized: "Pizza, popcorn and sweets"), "fork.knife",
              "🍕 Pizza|🍔 Burger|🌮 Taco|🍩 Doughnut|🍪 Cookie|🍦 Ice cream|🍿 Popcorn|🥨 Pretzel|🧁 Cupcake"),
-        pack("under-the-sea", "Under the sea", "Fins, shells and waves", "water.waves",
+        pack("under-the-sea", String(localized: "Under the sea"), String(localized: "Fins, shells and waves"), "water.waves",
              "🐙 Octopus|🐠 Tropical fish|🐬 Dolphin|🐳 Whale|🦈 Shark|🦀 Crab|🐚 Seashell|🌊 Wave|sample:waves"),
-        pack("music-box", "Music box", "Six instruments", "music.note",
+        pack("music-box", String(localized: "Music box"), String(localized: "Six instruments"), "music.note",
              "🎸 Guitar|🎹 Piano keys|🥁 Drum|🎺 Trumpet|🎻 Violin|🎧 Headphones"),
-        pack("great-outdoors", "Great outdoors", "Peaks, pines and campfires", "mountain.2.fill",
+        pack("great-outdoors", String(localized: "Great outdoors"), String(localized: "Peaks, pines and campfires"), "mountain.2.fill",
              "🏔️ Snowy mountain|🌲 Evergreen tree|⛺ Tent|🔥 Fire|🌵 Cactus|🌋 Volcano|sample:sunset|sample:ridges|sample:aurora"),
     ]
 

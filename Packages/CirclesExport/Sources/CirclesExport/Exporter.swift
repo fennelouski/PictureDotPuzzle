@@ -74,10 +74,10 @@ public enum Exporter {
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.dateFormat = "yyyy-MM-dd"
-        let word = preset.title.lowercased().split(separator: " ").first.map(String.init) ?? preset.id
-        let slug = word.filter { $0.isLetter || $0.isNumber }
+        // A translated title may change between launches. Keep export paths predictable.
+        let slug = preset.id.filter { $0.isLetter || $0.isNumber || $0 == "-" }
         let ext = switch preset.kind { case .video: "mp4"; case .gif: "gif"; case .still: "png" }
-        return "Circles-\(formatter.string(from: date))-\(slug.isEmpty ? preset.id : slug).\(ext)"
+        return "Circles-\(formatter.string(from: date))-\(slug.isEmpty ? "export" : slug).\(ext)"
     }
 
     // MARK: Writing
@@ -106,14 +106,14 @@ public enum Exporter {
     private static func writeImages(to url: URL, type: UTType, count: Int, properties: CFDictionary?,
                                     next: (Int) throws -> (CGImage, CFDictionary?)) throws {
         guard let destination = CGImageDestinationCreateWithURL(url as CFURL, type.identifier as CFString, count, nil) else {
-            throw ExportError.cannotWrite("The image file could not be created.")
+            throw ExportError.cannotWrite(String(localized: "The image file could not be created."))
         }
         if let properties { CGImageDestinationSetProperties(destination, properties) }
         for index in 0..<count {
             let (image, frameProperties) = try next(index)
             CGImageDestinationAddImage(destination, image, frameProperties)
         }
-        guard CGImageDestinationFinalize(destination) else { throw ExportError.cannotWrite("The image could not be saved.") }
+        guard CGImageDestinationFinalize(destination) else { throw ExportError.cannotWrite(String(localized: "The image could not be saved.")) }
     }
 
     private static func writeGIF(_ request: ExportRequest, to url: URL, progress: (@Sendable (Double) -> Void)?) throws {
@@ -171,7 +171,7 @@ public enum Exporter {
             AVVideoCompressionPropertiesKey: compression,
         ]
         guard writer.canApply(outputSettings: settings, forMediaType: .video) else {
-            throw ExportError.cannotWrite("This size or format is not supported here.")
+            throw ExportError.cannotWrite(String(localized: "This size or format is not supported here."))
         }
         let video = AVAssetWriterInput(mediaType: .video, outputSettings: settings)
         video.expectsMediaDataInRealTime = false
@@ -214,7 +214,7 @@ public enum Exporter {
                 let end = min(samples.count, audioCursor + 4096)
                 guard let buffer = audioBuffer(samples[audioCursor..<end], startFrame: audioCursor, format: audioFormat),
                       audio.append(buffer) else {
-                    throw ExportError.cannotWrite(writer.error?.localizedDescription ?? "The sound could not be added.")
+                    throw ExportError.cannotWrite(writer.error?.localizedDescription ?? String(localized: "The sound could not be added."))
                 }
                 audioCursor = end
             }
@@ -227,18 +227,18 @@ public enum Exporter {
         }
 
         guard writer.startWriting() else {
-            throw ExportError.cannotWrite(writer.error?.localizedDescription ?? "The video could not be started.")
+            throw ExportError.cannotWrite(writer.error?.localizedDescription ?? String(localized: "The video could not be started."))
         }
         writer.startSession(atSourceTime: .zero)
         do {
-            guard let pool = adaptor.pixelBufferPool else { throw ExportError.cannotWrite("No frame memory.") }
+            guard let pool = adaptor.pixelBufferPool else { throw ExportError.cannotWrite(String(localized: "No frame memory.")) }
             var reported = -1
             for frame in 0..<count {
                 let seconds = Double(frame) / Double(fps)
                 while !video.isReadyForMoreMediaData {
                     try Task.checkCancellation()
                     guard writer.status == .writing else {
-                        throw ExportError.cannotWrite(writer.error?.localizedDescription ?? "The video stopped.")
+                        throw ExportError.cannotWrite(writer.error?.localizedDescription ?? String(localized: "The video stopped."))
                     }
                     // Video is waiting on the other track: give the writer all the sound it will take.
                     try feedAudio(upTo: .infinity)
@@ -249,7 +249,7 @@ public enum Exporter {
                 CVPixelBufferPoolCreatePixelBuffer(nil, pool, &buffer)
                 guard let buffer, producer.render(frame: frame, into: buffer),
                       adaptor.append(buffer, withPresentationTime: CMTime(value: CMTimeValue(frame), timescale: CMTimeScale(fps))) else {
-                    throw ExportError.cannotWrite(writer.error?.localizedDescription ?? "A frame could not be added.")
+                    throw ExportError.cannotWrite(writer.error?.localizedDescription ?? String(localized: "A frame could not be added."))
                 }
                 try feedAudio(upTo: seconds + 0.5)
                 report(progress, frame + 1, of: count, last: &reported)
@@ -258,7 +258,7 @@ public enum Exporter {
             while audio != nil, !audioFinished {
                 try Task.checkCancellation()
                 guard writer.status == .writing else {
-                    throw ExportError.cannotWrite(writer.error?.localizedDescription ?? "The video stopped.")
+                    throw ExportError.cannotWrite(writer.error?.localizedDescription ?? String(localized: "The video stopped."))
                 }
                 try feedAudio(upTo: .infinity)
                 if !audioFinished { try await Task.sleep(nanoseconds: 2_000_000) }
@@ -271,7 +271,7 @@ public enum Exporter {
         }
         await writer.finishWriting()
         guard writer.status == .completed else {
-            throw ExportError.cannotWrite(writer.error?.localizedDescription ?? "The video could not be finished.")
+            throw ExportError.cannotWrite(writer.error?.localizedDescription ?? String(localized: "The video could not be finished."))
         }
     }
 

@@ -21,7 +21,7 @@ public struct LinkImportScreen: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: CirclesMetrics.spacingL) {
-                    TextField("Link to a picture", text: $text, axis: .vertical)
+                    TextField(String(localized: "Link to a picture"), text: $text, axis: .vertical)
                         .keyboardType(.URL)
                         .textContentType(.URL)
                         .textInputAutocapitalization(.never)
@@ -32,34 +32,34 @@ public struct LinkImportScreen: View {
                         .frame(minHeight: CirclesMetrics.minTapTarget - 2 * CirclesMetrics.spacingS)
                         .circlesCard()
                     if isInvalid {
-                        Label("That does not look like a web link.", systemImage: "exclamationmark.triangle").font(.footnote)
+                        Label(String(localized: "That does not look like a web link."), systemImage: "exclamationmark.triangle").font(.footnote)
                     } else if let failure {
                         Label(failure, systemImage: "exclamationmark.triangle").font(.footnote)
                     }
                     FlowLayout {
-                        CirclesPillButton("Paste", systemImage: "doc.on.clipboard", prominent: false) {
+                        CirclesPillButton(String(localized: "Paste"), systemImage: "doc.on.clipboard", prominent: false) {
                             if let pasted = UIPasteboard.general.url?.absoluteString ?? UIPasteboard.general.string {
                                 text = pasted
                                 failure = nil
                             }
                         }
-                        CirclesPillButton("Get picture", systemImage: "arrow.down.circle", action: fetch)
+                        CirclesPillButton(String(localized: "Get picture"), systemImage: "arrow.down.circle", action: fetch)
                             .disabled(link == nil || router.isImporting)
                     }
                     if router.isImporting {
-                        ProgressView("Getting picture")
+                        ProgressView(String(localized: "Getting picture"))
                     }
-                    Text("Circles gets the picture from the linked website, which receives the request. Your photos are not uploaded.")
+                    Text(String(localized: "Circles gets the picture from the linked website, which receives the request. Your photos are not uploaded."))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
                 .padding(CirclesMetrics.spacingL)
                 .readableWidth()
             }
-            .navigationTitle("Link")
+            .navigationTitle(String(localized: "Link"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { router.sheet = nil } }
+                ToolbarItem(placement: .cancellationAction) { Button(String(localized: "Cancel")) { router.sheet = nil } }
             }
             .onChange(of: text) { failure = nil }
         }

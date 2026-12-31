@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Circles to the Max";
+"Image" = "Obrázek";
+"NSCameraUsageDescription" = "Circles pomocí fotoaparátu převádí to, co vidíte, na tečky. Sami rozhodnete, jestli výtvor uložíte nebo nasdílíte.";
+"NSPhotoLibraryAddUsageDescription" = "Circles ukládá exportované obrázky a videa do vaší knihovny fotek.";

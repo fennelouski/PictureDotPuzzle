@@ -26,12 +26,12 @@ public enum RemoteImageError: Error, LocalizedError, Equatable, Sendable {
 
     public var errorDescription: String? {
         switch self {
-        case .notAnImage: return "That link does not lead to an image."
-        case .tooLarge: return "That image is too large."
-        case .unsupportedLink: return "That kind of link is not supported."
-        case .blockedAddress: return "That address is not allowed."
-        case .network(nil): return "Could not load the image. Check your connection."
-        case let .network(status?): return "Could not load the image (error \(status))."
+        case .notAnImage: return String(localized: "That link does not lead to an image.")
+        case .tooLarge: return String(localized: "That image is too large.")
+        case .unsupportedLink: return String(localized: "That kind of link is not supported.")
+        case .blockedAddress: return String(localized: "That address is not allowed.")
+        case .network(nil): return String(localized: "Could not load the image. Check your connection.")
+        case let .network(status?): return "HTTP \(status) · " + String(localized: "This picture could not be opened.")
         }
     }
 }

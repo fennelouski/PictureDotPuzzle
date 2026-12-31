@@ -11,10 +11,10 @@ public final class MovieRecorder: @unchecked Sendable {
 
         public var errorDescription: String? {
             switch self {
-            case .alreadyRecording: return "A recording is already running"
-            case .notRecording: return "There is no recording to finish"
-            case .invalidSize: return "This video size is not supported"
-            case .noFrames: return "Nothing was recorded"
+            case .alreadyRecording: return String(localized: "A recording is already running")
+            case .notRecording: return String(localized: "There is no recording to finish")
+            case .invalidSize: return String(localized: "This video size is not supported")
+            case .noFrames: return String(localized: "Nothing was recorded")
             }
         }
     }

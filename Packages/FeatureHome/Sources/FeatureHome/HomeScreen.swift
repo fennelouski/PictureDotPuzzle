@@ -31,7 +31,7 @@ public struct HomeScreen: View {
         .dropDestination(for: DroppedItem.self) { items, _ in
             let images = items.compactMap { if case .image(let data) = $0 { data } else { nil } }
             let link = items.lazy.compactMap { if case .link(let url) = $0 { url } else { nil } }.first
-            Task { await Intake.open(images: images, link: link, router: router, emptyNotice: "That could not be opened.") }
+            Task { await Intake.open(images: images, link: link, router: router, emptyNotice: String(localized: "That could not be opened.")) }
             return !items.isEmpty
         }
     }
@@ -82,11 +82,11 @@ private struct HeroSection: View {
                 .font(.largeTitle.bold())
                 .fontDesign(.rounded)
                 .accessibilityAddTraits(.isHeader)
-            Text("Reveal a picture, one dot at a time.")
+            Text(String(localized: "Reveal a picture, one dot at a time."))
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        let primary = CirclesPillButton(unfinished == nil ? "Play" : "Continue", systemImage: "play.fill", fullWidth: true) {
+        let primary = CirclesPillButton(unfinished == nil ? String(localized: "Play") : String(localized: "Continue"), systemImage: "play.fill", fullWidth: true) {
             if let unfinished {
                 router.play(piece: unfinished)
             } else {
@@ -95,7 +95,7 @@ private struct HeroSection: View {
                 router.play(pack: packs[library.stats.journeysFinished % packs.count])
             }
         }
-        let gear = CirclesIconButton(systemImage: "gearshape", label: "Settings") { router.sheet = .settings }
+        let gear = CirclesIconButton(systemImage: "gearshape", label: String(localized: "Settings")) { router.sheet = .settings }
 
         ViewThatFits(in: .horizontal) {
             HStack(alignment: .top, spacing: CirclesMetrics.spacingL) {
@@ -166,23 +166,23 @@ private struct SourcesSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: CirclesMetrics.spacingM) {
             HStack(spacing: CirclesMetrics.spacingS) {
-                SectionHeader("Start from", systemImage: "plus.circle")
+                SectionHeader(String(localized: "Start from"), systemImage: "plus.circle")
                 if router.isImporting {
-                    ProgressView().accessibilityLabel("Opening pictures")
+                    ProgressView().accessibilityLabel(String(localized: "Opening pictures"))
                 }
             }
             LazyVGrid(columns: [GridItem(.adaptive(minimum: min(tileWidth, maxColumn)), spacing: CirclesMetrics.spacingS)],
                       spacing: CirclesMetrics.spacingS) {
                 PhotosPicker(selection: $photoItems, maxSelectionCount: 20, matching: .images) {
-                    SourceLabel(title: "Photos", systemImage: "photo.on.rectangle")
+                    SourceLabel(title: String(localized: "Photos"), systemImage: "photo.on.rectangle")
                 }
                 .buttonStyle(.plain)
-                tile("Camera", "camera") { router.sheet = .camera }
-                tile("Emoji", "face.smiling") { router.sheet = .emoji }
-                tile("Link", "link") { router.sheet = .link }
-                tile("Video", "video") { router.sheet = .video }
-                tile("Files", "folder") { showsFiles = true }
-                tile("Paste", "doc.on.clipboard", action: paste)
+                tile(String(localized: "Camera"), "camera") { router.sheet = .camera }
+                tile(String(localized: "Emoji"), "face.smiling") { router.sheet = .emoji }
+                tile(String(localized: "Link"), "link") { router.sheet = .link }
+                tile(String(localized: "Video"), "video") { router.sheet = .video }
+                tile(String(localized: "Files"), "folder") { showsFiles = true }
+                tile(String(localized: "Paste"), "doc.on.clipboard", action: paste)
             }
         }
         .onChange(of: photoItems) { _, items in
@@ -198,7 +198,7 @@ private struct SourcesSection: View {
                 router.open(imageData: loaded)
                 let failed = items.count - loaded.count
                 if failed > 0 {
-                    router.notice = failed == 1 ? "1 picture could not be opened." : "\(failed) pictures could not be opened."
+                    router.notice = CirclesText.unopened(failed)
                 }
             }
         }
@@ -215,9 +215,9 @@ private struct SourcesSection: View {
                 }.value
                 router.isImporting = false
                 if loaded.isEmpty {
-                    router.notice = urls.count == 1 ? "That file could not be opened." : "Those files could not be opened."
+                    router.notice = urls.count == 1 ? String(localized: "That file could not be opened.") : String(localized: "Those files could not be opened.")
                 } else {
-                    router.open(imageData: loaded, title: urls.count == 1 ? urls[0].deletingPathExtension().lastPathComponent : "Photo")
+                    router.open(imageData: loaded, title: urls.count == 1 ? urls[0].deletingPathExtension().lastPathComponent : String(localized: "Photo"))
                 }
             }
         }
@@ -238,7 +238,7 @@ private struct SourcesSection: View {
             var data = raw
             if let image { data = await Task.detached { image.pngData() }.value }
             await Intake.open(images: data.map { [$0] } ?? [], link: link, router: router,
-                              emptyNotice: "The clipboard has no picture or link.")
+                              emptyNotice: String(localized: "The clipboard has no picture or link."))
         }
     }
 }
@@ -274,13 +274,13 @@ private struct GuessCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: CirclesMetrics.spacingM) {
-            SectionHeader("Guess the emoji", systemImage: "questionmark.circle")
-            Text("An emoji hides behind the dots. Name it in as few splits as you can.")
+            SectionHeader(String(localized: "Guess the emoji"), systemImage: "questionmark.circle")
+            Text(String(localized: "An emoji hides behind the dots. Name it in as few splits as you can."))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
-            CirclesPillButton("Play", systemImage: "play.fill", prominent: false) { router.sheet = .guess }
-                .accessibilityLabel("Play Guess the emoji")
+            CirclesPillButton(String(localized: "Play"), systemImage: "play.fill", prominent: false) { router.sheet = .guess }
+                .accessibilityLabel(String(localized: "Play Guess the emoji"))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .circlesCard()
@@ -295,14 +295,14 @@ private struct JourneysSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: CirclesMetrics.spacingM) {
-            SectionHeader("Journeys", systemImage: "map")
+            SectionHeader(String(localized: "Journeys"), systemImage: "map")
             LazyVGrid(columns: [GridItem(.adaptive(minimum: min(cardWidth, maxColumn)), spacing: CirclesMetrics.spacingM, alignment: .top)],
                       spacing: CirclesMetrics.spacingM) {
                 ForEach(BuiltInPacks.all) { pack in
                     Button { router.play(pack: pack) } label: { PackCard(pack: pack) }
                         .buttonStyle(.plain)
                         .accessibilityElement(children: .combine)
-                        .accessibilityHint("Plays this journey")
+                        .accessibilityHint(String(localized: "Plays this journey"))
                 }
             }
         }
@@ -330,7 +330,7 @@ private struct PackCard: View {
                 ForEach(pack.items.prefix(4)) { PackThumb(item: $0) }
             }
             .accessibilityHidden(true)
-            Text("\(pack.items.count) pictures")
+            Text(CirclesText.pictures(pack.items.count))
                 .font(.footnote)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -383,28 +383,30 @@ private struct PicturesSection: View {
     var body: some View {
         if !library.pieces.isEmpty {
             VStack(alignment: .leading, spacing: CirclesMetrics.spacingM) {
-                SectionHeader("Your pictures", systemImage: "square.grid.2x2")
+                SectionHeader(String(localized: "Your pictures"), systemImage: "square.grid.2x2")
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: min(cardWidth, maxColumn)), spacing: CirclesMetrics.spacingM, alignment: .top)],
                           spacing: CirclesMetrics.spacingM) {
                     ForEach(library.pieces) { piece in
                         Button { router.play(piece: piece) } label: { PieceCard(piece: piece) }
                             .buttonStyle(.plain)
                             .contextMenu {
-                                Button("Delete", systemImage: "trash", role: .destructive) { pendingDelete = piece }
+                                Button(String(localized: "Delete"), systemImage: "trash", role: .destructive) { pendingDelete = piece }
                             }
                             .accessibilityElement(children: .combine)
-                            .accessibilityHint("Continues this picture")
-                            .accessibilityAction(named: "Delete") { pendingDelete = piece }
+                            .accessibilityHint(String(localized: "Continues this picture"))
+                            .accessibilityAction(named: String(localized: "Delete")) { pendingDelete = piece }
                     }
                 }
             }
-            .confirmationDialog("Delete this picture?",
+            .confirmationDialog(String(localized: "Delete this picture?"),
                                 isPresented: Binding(get: { pendingDelete != nil }, set: { if !$0 { pendingDelete = nil } }),
                                 titleVisibility: .visible, presenting: pendingDelete) { piece in
-                Button("Delete", role: .destructive) { library.delete(piece.id) }
-                Button("Cancel", role: .cancel) {}
+                Button(String(localized: "Delete"), role: .destructive) { library.delete(piece.id) }
+                Button(String(localized: "Cancel"), role: .cancel) {}
             } message: { piece in
-                Text("\(piece.title) and its saved reveal will be removed from Circles.")
+                Text(String.localizedStringWithFormat(
+                    NSLocalizedString("%@ and its saved reveal will be removed from Circles.", comment: "Picture title"),
+                    piece.displayTitle))
             }
         }
     }
@@ -425,10 +427,10 @@ private struct PieceCard: View {
                 }
                 .clipShape(shape)
             VStack(alignment: .leading, spacing: 2) {
-                Text(piece.title).font(.subheadline.weight(.semibold))
+                Text(piece.displayTitle).font(.subheadline.weight(.semibold))
                 Group {
                     if piece.isComplete {
-                        Label("Finished", systemImage: "checkmark.circle.fill")
+                        Label(String(localized: "Finished"), systemImage: "checkmark.circle.fill")
                     } else {
                         Text(piece.progress, format: .percent.precision(.fractionLength(0)))
                     }
@@ -465,12 +467,12 @@ private struct ProgressSection: View {
     var body: some View {
         let stats = library.stats
         VStack(alignment: .leading, spacing: CirclesMetrics.spacingM) {
-            SectionHeader("Progress", systemImage: "chart.bar")
+            SectionHeader(String(localized: "Progress"), systemImage: "chart.bar")
             LazyVGrid(columns: [GridItem(.adaptive(minimum: min(statWidth, maxColumn)), spacing: CirclesMetrics.spacingS, alignment: .top)],
                       spacing: CirclesMetrics.spacingS) {
-                stat(stats.picturesFinished, "Pictures finished")
-                stat(stats.splits, "Dots split")
-                stat(stats.dayStreak, "Day streak")
+                stat(stats.picturesFinished, String(localized: "Pictures finished"))
+                stat(stats.splits, String(localized: "Dots split"))
+                stat(stats.dayStreak, String(localized: "Day streak"))
             }
             LazyVGrid(columns: [GridItem(.adaptive(minimum: min(cardWidth, maxColumn)), spacing: CirclesMetrics.spacingS, alignment: .top)],
                       spacing: CirclesMetrics.spacingS) {
@@ -524,7 +526,7 @@ private struct AchievementCard: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(achievement.title), \(achievement.detail)")
         .accessibilityValue(achievement.isEarned
-                            ? Text("Earned")
+                            ? Text(String(localized: "Earned"))
                             : Text(achievement.progress, format: .percent.precision(.fractionLength(0))))
     }
 }

@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Circles to the Max";
+"Image" = "画像";
+"NSCameraUsageDescription" = "Circlesはカメラを使って目の前の風景をドットに変えます。作品を保存するか共有するかは自分で選べます。";
+"NSPhotoLibraryAddUsageDescription" = "Circlesは書き出した画像やビデオを写真ライブラリに保存します。";

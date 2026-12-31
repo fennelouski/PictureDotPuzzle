@@ -19,10 +19,10 @@ public struct CameraScreen: View {
     public var body: some View {
         NavigationStack {
             content
-                .navigationTitle("Camera")
+                .navigationTitle(String(localized: "Camera"))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
-                    ToolbarItem(placement: .cancellationAction) { Button("Close") { router.sheet = nil } }
+                    ToolbarItem(placement: .cancellationAction) { Button(String(localized: "Close")) { router.sheet = nil } }
                 }
         }
         .task { await start() }
@@ -43,7 +43,7 @@ public struct CameraScreen: View {
                 CanvasView(controller: model.live.controller)
                     .overlay {
                         if model.phase == .requesting {
-                            ProgressView("Starting the camera")
+                            ProgressView(String(localized: "Starting the camera"))
                                 .padding(CirclesMetrics.spacingL)
                                 .background(.regularMaterial, in: RoundedRectangle(cornerRadius: CirclesMetrics.cornerCard, style: .continuous))
                         }
@@ -53,18 +53,18 @@ public struct CameraScreen: View {
                 controls(isRail: layout.isRail)
             }
         case .unauthorized:
-            SourceMessage(systemImage: "camera.badge.ellipsis", title: "Camera access is off",
-                          detail: "Circles uses the camera to show what it sees as dots. Allow the camera in Settings.",
-                          buttonTitle: "Open Settings") {
+            SourceMessage(systemImage: "camera.badge.ellipsis", title: String(localized: "Camera access is off"),
+                          detail: String(localized: "Circles uses the camera to show what it sees as dots. Allow the camera in Settings."),
+                          buttonTitle: String(localized: "Open Settings")) {
                 if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
             }
         case .unavailable:
-            SourceMessage(systemImage: "video.slash", title: "No camera here",
-                          detail: "This device has no camera that Circles can use.",
-                          buttonTitle: "Choose a photo instead") { router.sheet = nil }
+            SourceMessage(systemImage: "video.slash", title: String(localized: "No camera here"),
+                          detail: String(localized: "This device has no camera that Circles can use."),
+                          buttonTitle: String(localized: "Choose a photo instead")) { router.sheet = nil }
         case .failed(let message):
-            SourceMessage(systemImage: "exclamationmark.triangle", title: "The camera stopped",
-                          detail: message, buttonTitle: "Try again") { Task { await start() } }
+            SourceMessage(systemImage: "exclamationmark.triangle", title: String(localized: "The camera stopped"),
+                          detail: message, buttonTitle: String(localized: "Try again")) { Task { await start() } }
         }
     }
 
@@ -110,11 +110,11 @@ public struct CameraScreen: View {
             .contentShape(Circle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Take picture")
+        .accessibilityLabel(String(localized: "Take picture"))
     }
 
     private var flipButton: some View {
-        CirclesIconButton(systemImage: "arrow.triangle.2.circlepath.camera", label: "Flip camera") {
+        CirclesIconButton(systemImage: "arrow.triangle.2.circlepath.camera", label: String(localized: "Flip camera")) {
             Task { await model.flip() }
         }
     }
@@ -173,13 +173,13 @@ private final class CameraModel {
         isBusy = true
         defer { isBusy = false }
         Haptics.shared.select()
-        if let item = await live.capture(title: "Camera") {
+        if let item = await live.capture(title: String(localized: "Camera")) {
             camera.stop()
-            router.play([item], title: "Camera")
+            router.play([item], title: String(localized: "Camera"))
         } else {
             camera.stop()
-            hasBegun = false // freezing ended live mode; "Try again" begins it again
-            phase = .failed("The picture could not be saved.")
+            hasBegun = false // freezing ended live mode; String(localized: "Try again") begins it again
+            phase = .failed(String(localized: "The picture could not be saved."))
         }
     }
 

@@ -29,8 +29,8 @@ public final class CameraSession: NSObject, @unchecked Sendable {
 
         public var errorDescription: String? {
             switch self {
-            case .notRunning: return "Camera is not running"
-            case .noData: return "Could not take the photo"
+            case .notRunning: return String(localized: "Camera is not running")
+            case .noData: return String(localized: "Could not take the photo")
             }
         }
     }
@@ -286,7 +286,7 @@ public final class CameraSession: NSObject, @unchecked Sendable {
             .first { device.supportsSessionPreset($0) && session.canSetSessionPreset($0) } ?? .high
         guard session.canAddInput(newInput) else {
             session.commitConfiguration()
-            return setState(.failed("Camera could not start"))
+            return setState(.failed(String(localized: "Camera could not start")))
         }
         session.addInput(newInput)
         input = newInput
@@ -334,7 +334,7 @@ public final class CameraSession: NSObject, @unchecked Sendable {
         applyRotation()
 
         if !session.isRunning { session.startRunning() }
-        setState(session.isRunning ? .running : .failed("Camera could not start"))
+        setState(session.isRunning ? .running : .failed(String(localized: "Camera could not start")))
     }
 
     private func setState(_ new: State) {
@@ -363,14 +363,14 @@ public final class CameraSession: NSObject, @unchecked Sendable {
     // MARK: Interruptions
 
     @objc private func wasInterrupted(_ note: Notification) {
-        var message = "Camera paused"
+        var message = String(localized: "Camera paused")
         #if !os(macOS)
         if let raw = note.userInfo?[AVCaptureSessionInterruptionReasonKey] as? Int,
            let reason = AVCaptureSession.InterruptionReason(rawValue: raw) {
             switch reason {
-            case .videoDeviceInUseByAnotherClient: message = "Camera is in use by another app"
-            case .videoDeviceNotAvailableWithMultipleForegroundApps: message = "Camera is not available while several apps are on screen"
-            case .videoDeviceNotAvailableDueToSystemPressure: message = "Camera paused. Try again shortly"
+            case .videoDeviceInUseByAnotherClient: message = String(localized: "Camera is in use by another app")
+            case .videoDeviceNotAvailableWithMultipleForegroundApps: message = String(localized: "Camera is not available while several apps are on screen")
+            case .videoDeviceNotAvailableDueToSystemPressure: message = String(localized: "Camera paused. Try again shortly")
             default: break
             }
         }
@@ -383,7 +383,7 @@ public final class CameraSession: NSObject, @unchecked Sendable {
 
     /// The system restarts the session after an interruption. Report it, and start it if it did not.
     @objc private func interruptionEnded(_ note: Notification) {
-        resume(orFailWith: "Camera could not start", restart: true)
+        resume(orFailWith: String(localized: "Camera could not start"), restart: true)
     }
 
     @objc private func runtimeError(_ note: Notification) {
@@ -393,7 +393,7 @@ public final class CameraSession: NSObject, @unchecked Sendable {
         #if !os(macOS)
         restart = error?.code == .mediaServicesWereReset
         #endif
-        resume(orFailWith: error?.localizedDescription ?? "Camera stopped", restart: restart)
+        resume(orFailWith: error?.localizedDescription ?? String(localized: "Camera stopped"), restart: restart)
     }
 
     private func resume(orFailWith message: String, restart: Bool) {

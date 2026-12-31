@@ -22,10 +22,10 @@ public struct VideoImportScreen: View {
     public var body: some View {
         NavigationStack {
             content
-                .navigationTitle("Video")
+                .navigationTitle(String(localized: "Video"))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
-                    ToolbarItem(placement: .cancellationAction) { Button("Cancel") { router.sheet = nil } }
+                    ToolbarItem(placement: .cancellationAction) { Button(String(localized: "Cancel")) { router.sheet = nil } }
                 }
         }
         .onChange(of: selection) { _, item in
@@ -53,20 +53,20 @@ public struct VideoImportScreen: View {
                     }
                     switch model.phase {
                     case .choose:
-                        picker("Choose a video", prominent: true)
+                        picker(String(localized: "Choose a video"), prominent: true)
                     case .loading:
-                        ProgressView("Opening video")
+                        ProgressView(String(localized: "Opening video"))
                     case .extracting:
-                        ProgressView("Getting 8 frames")
+                        ProgressView(String(localized: "Getting 8 frames"))
                     case .ready, .live:
-                        CirclesPillButton("Play as moving dots", systemImage: "play.circle", fullWidth: true) {
+                        CirclesPillButton(String(localized: "Play as moving dots"), systemImage: "play.circle", fullWidth: true) {
                             Task { await model.playLive(settings: settings, reduceMotion: reduceMotion) }
                         }
-                        CirclesPillButton("Make a journey from 8 frames", systemImage: "square.stack.3d.down.right",
+                        CirclesPillButton(String(localized: "Make a journey from 8 frames"), systemImage: "square.stack.3d.down.right",
                                           prominent: false, fullWidth: true) {
                             Task { await model.makeJourney(router: router) }
                         }
-                        picker("Choose another video", prominent: false)
+                        picker(String(localized: "Choose another video"), prominent: false)
                     }
                 }
                 .padding(CirclesMetrics.spacingL)
@@ -81,7 +81,7 @@ public struct VideoImportScreen: View {
             if let image = model.poster {
                 Image(decorative: image, scale: 1).resizable().scaledToFit().clipShape(card)
                     .accessibilityElement()
-                    .accessibilityLabel("First frame of the video")
+                    .accessibilityLabel(String(localized: "First frame of the video"))
             } else {
                 Image(systemName: "film")
                     .font(.system(size: 56))
@@ -106,17 +106,17 @@ public struct VideoImportScreen: View {
         ScrollView {
             if isRail {
                 VStack(spacing: CirclesMetrics.spacingM) {
-                    CirclesIconButton(systemImage: "camera.viewfinder", label: "Use this frame", isActive: true, action: useFrame)
+                    CirclesIconButton(systemImage: "camera.viewfinder", label: String(localized: "Use this frame"), isActive: true, action: useFrame)
                     DetailStepper(live: model.live, isCompact: true)
-                    CirclesIconButton(systemImage: "chevron.backward", label: "Back") { model.stopLive() }
+                    CirclesIconButton(systemImage: "chevron.backward", label: String(localized: "Back")) { model.stopLive() }
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, CirclesMetrics.spacingM)
             } else {
                 VStack(alignment: .leading, spacing: CirclesMetrics.spacingL) {
-                    CirclesPillButton("Use this frame", systemImage: "camera.viewfinder", fullWidth: true, action: useFrame)
+                    CirclesPillButton(String(localized: "Use this frame"), systemImage: "camera.viewfinder", fullWidth: true, action: useFrame)
                     LiveTuning(live: model.live)
-                    CirclesPillButton("Back", systemImage: "chevron.backward", prominent: false) { model.stopLive() }
+                    CirclesPillButton(String(localized: "Back"), systemImage: "chevron.backward", prominent: false) { model.stopLive() }
                 }
                 .padding(CirclesMetrics.spacingL)
                 .readableWidth(460)
@@ -165,7 +165,7 @@ private final class VideoModel {
         if let url { poster = await VideoFrameSource.posterFrame(url: url, maxPixel: 1024) }
         guard poster != nil else {
             close()
-            message = "That video could not be read."
+            message = String(localized: "That video could not be read.")
             return
         }
         phase = .ready
@@ -174,7 +174,7 @@ private final class VideoModel {
     func playLive(settings: AppSettings, reduceMotion: Bool) async {
         guard let url, phase == .ready else { return }
         guard live.controller.isRenderingAvailable else {
-            message = "Moving dots are not available on this device."
+            message = String(localized: "Moving dots are not available on this device.")
             return
         }
         message = nil
@@ -182,7 +182,7 @@ private final class VideoModel {
         let source = await Task.detached { VideoFrameSource(url: url, loops: true) }.value
         guard url == self.url, phase == .ready else { return }
         guard source.naturalSize != .zero else {
-            message = "That video could not be read."
+            message = String(localized: "That video could not be read.")
             return
         }
         self.source = source
@@ -210,11 +210,11 @@ private final class VideoModel {
         guard !isBusy, phase == .live else { return }
         isBusy = true
         defer { isBusy = false }
-        if let item = await live.capture(title: "Video frame") {
-            router.play([item], title: "Video frame")
+        if let item = await live.capture(title: String(localized: "Video frame")) {
+            router.play([item], title: String(localized: "Video frame"))
         } else {
             stopLive()
-            message = "That frame could not be saved."
+            message = String(localized: "That frame could not be saved.")
         }
     }
 
@@ -225,15 +225,15 @@ private final class VideoModel {
         let items = await Task.detached(priority: .userInitiated) { () -> [SessionItem] in
             let frames = await VideoFrameSource.frames(url: url, count: 8, maxPixel: 1600)
             return frames.enumerated().compactMap { index, frame in
-                try? PictureLoader.importImage(frame, title: "Frame \(index + 1)")
+                try? PictureLoader.importImage(frame, title: String(localized: "Frame") + " " + (index + 1).formatted())
             }
         }.value
         guard url == self.url, phase == .extracting else { return } // closed or replaced meanwhile
         if items.isEmpty {
             phase = .ready
-            message = "That video could not be read."
+            message = String(localized: "That video could not be read.")
         } else {
-            router.play(items, title: "Video journey")
+            router.play(items, title: String(localized: "Video journey"))
         }
     }
 

@@ -10,7 +10,7 @@ final class CirclesUITests: XCTestCase {
     @MainActor
     private func launch(_ arguments: String...) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments += arguments
+        app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"] + arguments
         app.launch()
         return app
     }
@@ -23,27 +23,57 @@ final class CirclesUITests: XCTestCase {
     }
 
     private func percent(_ canvas: XCUIElement) -> Int {
-        Int((canvas.value as? String ?? "").prefix { $0.isNumber }) ?? -1
+        // A localized percent sign or bidi marker can come before the digits.
+        let digits = (canvas.value as? String ?? "").compactMap { $0.wholeNumberValue }
+        return Int(digits.map(String.init).joined()) ?? -1
     }
 
     /// Store gallery: run by itself on a clean, dedicated screenshot simulator at a required native size.
     /// Real app flow only: no demo route, simulated fold, marketing artwork, or generated UI.
     @MainActor
-    func testStoreGallery() {
+    func testStoreGallery() async throws {
+        #if !targetEnvironment(simulator)
+        throw XCTSkip("Store capture runs on a dedicated simulator.")
+        #else
+        try await captureStoreGallery()
+        #endif
+    }
+
+    @MainActor
+    private func captureStoreGallery() async throws {
         XCUIDevice.shared.orientation = .portrait
-        let app = launch("-autoAdvance", "NO")
-        let play = app.buttons["Play"].firstMatch
+        // The UI test bundle shares the app's prepared string tables. Use the
+        // test plan language for the gallery, including right-to-left locales.
+        let resources = Bundle(for: CirclesUITests.self)
+        let language = try XCTUnwrap(resources.preferredLocalizations.first)
+        func label(_ key: String) -> String {
+            resources.localizedString(forKey: key, value: nil, table: nil)
+        }
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", Locale.current.identifier,
+                               "-autoAdvance", "NO"]
+        app.launch()
+        XCTAssertTrue(app.buttons[label("Photos")].firstMatch.waitForExistence(timeout: 15))
+        // Play is still present when all saved pictures are finished.
+        try XCTSkipIf(app.staticTexts[label("Your pictures")].firstMatch.exists || app.buttons[label("Continue")].firstMatch.exists,
+                      "Use a fresh simulator. Leave the existing library intact.")
+        XCTAssertFalse(app.progressIndicators[label("Opening pictures")].firstMatch.exists)
+        let play = app.buttons[label("Play")].firstMatch
         XCTAssertTrue(play.waitForExistence(timeout: 15), "Use a clean dedicated simulator with no saved pieces")
         func capture(_ name: String) {
             XCTAssertEqual(app.state, .runningForeground)
-            let attachment = XCTAttachment(screenshot: XCUIDevice.shared.screenshot())
+            XCTAssertFalse(app.alerts.firstMatch.exists, "An alert obscures \(name)")
+            let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
             attachment.name = name
             attachment.lifetime = .keepAlways
             add(attachment)
         }
+        XCTAssertTrue(play.isHittable)
         capture("store-01-home")
         play.tap()
-        let canvas = app.descendants(matching: .any)["Picture canvas"].firstMatch
+        // The canvas exists before the artwork finishes loading.
+        XCTAssertTrue(app.staticTexts[label("Touch the dot")].firstMatch.waitForExistence(timeout: 15))
+        let canvas = app.descendants(matching: .any)[label("Picture canvas")].firstMatch
         XCTAssertTrue(canvas.waitForExistence(timeout: 15))
         XCTAssertEqual(percent(canvas), 0)
         canvas.tap()
@@ -55,23 +85,38 @@ final class CirclesUITests: XCTestCase {
             start.press(forDuration: 0.05, thenDragTo: end)
         }
         XCTAssertGreaterThan(percent(canvas), afterTap)
+        XCTAssertLessThan(percent(canvas), 100)
         capture("store-02-reveal")
-        app.buttons["Squircle"].firstMatch.tap()
-        app.buttons["Glossy"].firstMatch.tap()
+        app.buttons[label("Squircle")].firstMatch.tap()
+        app.buttons[label("Glossy")].firstMatch.tap()
+        XCTAssertTrue(app.buttons[label("Squircle")].firstMatch.isSelected)
+        XCTAssertTrue(app.buttons[label("Glossy")].firstMatch.isSelected)
         capture("store-03-shape-style")
-        app.buttons["Finish"].firstMatch.tap()
-        XCTAssertTrue(app.buttons["Next picture"].firstMatch.waitForExistence(timeout: 20))
+        app.buttons[label("Finish")].firstMatch.tap()
+        // The navigation arrow is also labelled "Next picture" even at zero progress.
+        let next = app.buttons["finished-next-picture"].firstMatch
+        XCTAssertTrue(next.waitForExistence(timeout: 20))
+        // ConfettiBurst lasts 1.6 seconds after the finish card appears.
+        try await Task.sleep(for: .seconds(2))
+        XCTAssertTrue(next.isHittable)
+        XCTAssertEqual(percent(canvas), 100)
         capture("store-04-finished")
-        app.buttons["Share"].firstMatch.tap()
-        let export = app.buttons["Export"].firstMatch
+        app.buttons["finished-share"].firstMatch.tap()
+        let export = app.buttons[label("Export")].firstMatch
         XCTAssertTrue(export.waitForExistence(timeout: 15))
+        let ready = app.descendants(matching: .any)["share-preview-ready"].firstMatch
+        XCTAssertTrue(ready.waitForExistence(timeout: 30), "A rendered poster must replace the loading indicator")
         capture("store-05-share")
         if !export.isHittable { app.swipeUp() }
         export.tap()
-        let another = app.buttons["Export another"].firstMatch
+        let another = app.buttons[label("Export another")].firstMatch
         var found = another.waitForExistence(timeout: 240)
         if !found { app.swipeUp(); found = another.waitForExistence(timeout: 10) }
         XCTAssertTrue(found, "Capture the real export result, not a composed mockup")
+        let save = app.buttons[label("Save to Files")].firstMatch
+        if !save.isHittable { app.swipeUp() }
+        XCTAssertTrue(save.isHittable)
+        XCTAssertTrue(ready.exists)
         capture("store-06-exported")
     }
 
@@ -115,7 +160,7 @@ final class CirclesUITests: XCTestCase {
         shot("play-squircle-glossy", app)
 
         app.buttons["Finish"].firstMatch.tap()
-        let next = app.buttons["Next picture"].firstMatch
+        let next = app.buttons["finished-next-picture"].firstMatch
         XCTAssertTrue(next.waitForExistence(timeout: 20), "Finishing must show the finish card")
         shot("play-finished", app)
         next.tap()
@@ -137,8 +182,8 @@ final class CirclesUITests: XCTestCase {
         XCTAssertTrue(canvas.waitForExistence(timeout: 15))
         canvas.tap()
         app.buttons["Finish"].firstMatch.tap()
-        XCTAssertTrue(app.buttons["Next picture"].firstMatch.waitForExistence(timeout: 20))
-        app.buttons["Share"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["finished-next-picture"].firstMatch.waitForExistence(timeout: 20))
+        app.buttons["finished-share"].firstMatch.tap()
         let export = app.buttons["Export"].firstMatch
         XCTAssertTrue(export.waitForExistence(timeout: 15), "The share sheet must open")
         shot("share-options", app)

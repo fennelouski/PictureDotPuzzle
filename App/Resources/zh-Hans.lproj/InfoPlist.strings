@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Circles to the Max";
+"Image" = "图片";
+"NSCameraUsageDescription" = "Circles 使用相机将眼前的景象变成圆点。你可以选择是否保存或分享作品。";
+"NSPhotoLibraryAddUsageDescription" = "Circles 会将你导出的图片和视频存储到照片图库。";

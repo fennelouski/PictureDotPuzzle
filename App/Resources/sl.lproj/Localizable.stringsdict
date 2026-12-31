@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%lld pictures</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld slika</string>
+			<key>two</key>
+			<string>%lld sliki</string>
+			<key>few</key>
+			<string>%lld slike</string>
+			<key>other</key>
+			<string>%lld slik</string>
+		</dict>
+	</dict>
+	<key>%lld points</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld točka</string>
+			<key>two</key>
+			<string>%lld točki</string>
+			<key>few</key>
+			<string>%lld točke</string>
+			<key>other</key>
+			<string>%lld točk</string>
+		</dict>
+	</dict>
+	<key>Found %lld faces</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Zaznan je %lld obraz</string>
+			<key>two</key>
+			<string>Zaznana sta %lld obraza</string>
+			<key>few</key>
+			<string>Zaznani so %lld obrazi</string>
+			<key>other</key>
+			<string>Zaznanih je %lld obrazov</string>
+		</dict>
+	</dict>
+	<key>%lld years ago today</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Na današnji dan pred %lld letom</string>
+			<key>two</key>
+			<string>Na današnji dan pred %lld letoma</string>
+			<key>few</key>
+			<string>Na današnji dan pred %lld leti</string>
+			<key>other</key>
+			<string>Na današnji dan pred %lld leti</string>
+		</dict>
+	</dict>
+	<key>%lld pictures could not be opened.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Ni mogoče odpreti %lld slike.</string>
+			<key>two</key>
+			<string>Ni mogoče odpreti %lld slik.</string>
+			<key>few</key>
+			<string>Ni mogoče odpreti %lld slik.</string>
+			<key>other</key>
+			<string>Ni mogoče odpreti %lld slik.</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

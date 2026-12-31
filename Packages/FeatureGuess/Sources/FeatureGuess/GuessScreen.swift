@@ -102,12 +102,13 @@ private final class GuessModel {
         guard game?.guess(entry) == true else {
             SoundEngine.shared.play(.wrong)
             Haptics.shared.failure()
-            AccessibilityNotification.Announcement("Wrong").post()
+            AccessibilityNotification.Announcement(String(localized: "Wrong")).post()
             return
         }
         SoundEngine.shared.play(.right)
         Haptics.shared.success()
-        AccessibilityNotification.Announcement("Correct. \(entry.name). \(game?.current.earned ?? 0) points").post()
+        AccessibilityNotification.Announcement([String(localized: "Correct"), entry.localizedName,
+                                                CirclesText.points(game?.current.earned ?? 0)].joined(separator: ". ")).post()
         controller.isInteractionEnabled = false
         controller.finish(duration: 0.8)
         pending = Task {
@@ -184,19 +185,19 @@ private struct StartCard: View {
                 .font(.system(size: 56))
                 .foregroundStyle(.tint)
                 .accessibilityHidden(true)
-            Text("Guess the emoji")
+            Text(String(localized: "Guess the emoji"))
                 .font(.largeTitle.weight(.bold))
                 .accessibilityAddTraits(.isHeader)
-            Text("An emoji hides behind the dots. Split fewer dots before you name it to score more.")
+            Text(String(localized: "An emoji hides behind the dots. Split fewer dots before you name it to score more."))
                 .foregroundStyle(.secondary)
             if library.stats.guessBest > 0 {
-                Label("Best \(library.stats.guessBest)", systemImage: "trophy")
+                Label(String(localized: "Best") + " " + library.stats.guessBest.formatted(), systemImage: "trophy")
                     .font(.headline)
             }
             VStack(spacing: CirclesMetrics.spacingM) {
-                CirclesPillButton("Daily five", systemImage: "calendar", fullWidth: true) { model.start(.daily) }
-                CirclesPillButton("Quick play", systemImage: "shuffle", prominent: false, fullWidth: true) { model.start(.quick) }
-                CirclesPillButton("Close", prominent: false, fullWidth: true) { router.sheet = nil }
+                CirclesPillButton(String(localized: "Daily five"), systemImage: "calendar", fullWidth: true) { model.start(.daily) }
+                CirclesPillButton(String(localized: "Quick play"), systemImage: "shuffle", prominent: false, fullWidth: true) { model.start(.quick) }
+                CirclesPillButton(String(localized: "Close"), prominent: false, fullWidth: true) { router.sheet = nil }
             }
             .padding(.top, CirclesMetrics.spacingS)
         }
@@ -235,8 +236,8 @@ private struct RoundControls: View {
                 VStack(alignment: .leading, spacing: CirclesMetrics.spacingL) {
                     header(game, round)
                     if model.loadFailed {
-                        Label("This emoji could not be drawn.", systemImage: "exclamationmark.triangle")
-                        CirclesPillButton("Next", systemImage: "arrow.right", fullWidth: true) { model.next() }
+                        Label(String(localized: "This emoji could not be drawn."), systemImage: "exclamationmark.triangle")
+                        CirclesPillButton(String(localized: "Next"), systemImage: "arrow.forward", fullWidth: true) { model.next() }
                     } else {
                         answers(round)
                         footer(round)
@@ -254,14 +255,14 @@ private struct RoundControls: View {
         let points = round.earned ?? round.potential
         return HStack(alignment: .top, spacing: CirclesMetrics.spacingM) {
             FlowLayout(spacing: CirclesMetrics.spacingXL) {
-                Stat(title: "Round", value: Text("\(min(game.index + 1, game.rounds.count)) of \(game.rounds.count)"))
-                Stat(title: "Total", value: Text("\(game.total)"))
-                Stat(title: "This round", value: Text("\(points)"))
+                Stat(title: String(localized: "Round"), value: Text(CirclesText.position(min(game.index + 1, game.rounds.count), game.rounds.count)))
+                Stat(title: String(localized: "Total"), value: Text("\(game.total)"))
+                Stat(title: String(localized: "This round"), value: Text("\(points)"))
                     .contentTransition(.numericText(value: Double(points)))
                     .animation(reduceMotion ? nil : .snappy, value: points)
             }
             Spacer(minLength: 0)
-            CirclesIconButton(systemImage: "xmark", label: "Close") { router.sheet = nil }
+            CirclesIconButton(systemImage: "xmark", label: String(localized: "Close")) { router.sheet = nil }
         }
     }
 
@@ -284,13 +285,13 @@ private struct RoundControls: View {
     private func footer(_ round: GuessRound) -> some View {
         if let earned = round.earned {
             VStack(alignment: .leading, spacing: CirclesMetrics.spacingXS) {
-                Text(round.answer.name).font(.title2.weight(.bold))
-                Text("+ \(earned) points").font(.headline).foregroundStyle(.secondary)
+                Text(round.answer.localizedName).font(.title2.weight(.bold))
+                Text("＋ " + CirclesText.points(earned)).font(.headline).foregroundStyle(.secondary)
             }
             .accessibilityElement(children: .combine)
-            CirclesPillButton("Next", systemImage: "arrow.right", fullWidth: true) { model.next() }
+            CirclesPillButton(String(localized: "Next"), systemImage: "arrow.forward", fullWidth: true) { model.next() }
         } else {
-            CirclesPillButton("Reveal more", systemImage: "circle.grid.2x2", prominent: false, fullWidth: true) { model.revealMore() }
+            CirclesPillButton(String(localized: "Reveal more"), systemImage: "circle.grid.2x2", prominent: false, fullWidth: true) { model.revealMore() }
                 .disabled(model.isLoading || model.controller.isComplete)
         }
     }
@@ -324,7 +325,7 @@ private struct AnswerButton: View {
                 if mark != .none {
                     Image(systemName: mark == .right ? "checkmark.circle.fill" : "xmark.circle.fill")
                 }
-                Text(entry.name)
+                Text(entry.localizedName)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -338,8 +339,8 @@ private struct AnswerButton: View {
         .disabled(mark == .wrong)
         .opacity(mark == .wrong ? 0.45 : 1)
         .allowsHitTesting(!isLocked)
-        .accessibilityLabel(entry.name)
-        .accessibilityValue(mark == .wrong ? "Wrong" : mark == .right ? "Correct" : "")
+        .accessibilityLabel(entry.localizedName)
+        .accessibilityValue(mark == .wrong ? String(localized: "Wrong") : mark == .right ? String(localized: "Correct") : "")
     }
 }
 
@@ -352,16 +353,16 @@ private struct ResultsCard: View {
     var body: some View {
         let total = model.game?.total ?? 0
         CenteredScroll {
-            Text("Score")
+            Text(String(localized: "Score"))
                 .font(.headline)
                 .foregroundStyle(.secondary)
             Text("\(total)")
                 .font(.system(size: 64, weight: .bold, design: .rounded))
                 .monospacedDigit()
             if model.isNewBest {
-                Label("New best", systemImage: "trophy.fill").font(.headline)
+                Label(String(localized: "New best"), systemImage: "trophy.fill").font(.headline)
             }
-            Text("Best before \(model.previousBest)")
+            Text(String(localized: "Previous best") + " " + model.previousBest.formatted())
                 .foregroundStyle(.secondary)
             FlowLayout(spacing: CirclesMetrics.spacingM) {
                 ForEach(model.game?.rounds ?? [], id: \.answer) { round in
@@ -373,17 +374,19 @@ private struct ResultsCard: View {
                     }
                     .frame(minWidth: 64)
                     .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("\(round.answer.name), \(round.isSolved ? "correct" : "missed"), \(round.earned ?? 0) points")
+                    .accessibilityLabel([round.answer.localizedName,
+                                          round.isSolved ? String(localized: "Correct") : String(localized: "Wrong"),
+                                          CirclesText.points(round.earned ?? 0)].joined(separator: ", "))
                 }
             }
             .circlesCard()
             VStack(spacing: CirclesMetrics.spacingM) {
-                CirclesPillButton("Play again", systemImage: "arrow.counterclockwise", fullWidth: true) { model.chooseMode() }
-                ShareLink(item: "I scored \(total) in Circles Guess the emoji.") {
-                    Label("Share", systemImage: "square.and.arrow.up")
+                CirclesPillButton(String(localized: "Play again"), systemImage: "arrow.counterclockwise", fullWidth: true) { model.chooseMode() }
+                ShareLink(item: ["Circles", String(localized: "Guess the emoji"), CirclesText.points(total)].joined(separator: " · ")) {
+                    Label(String(localized: "Share"), systemImage: "square.and.arrow.up")
                 }
                 .buttonStyle(CirclesPillButtonStyle(prominent: false, fullWidth: true))
-                CirclesPillButton("Done", prominent: false, fullWidth: true) { router.sheet = nil }
+                CirclesPillButton(String(localized: "Done"), prominent: false, fullWidth: true) { router.sheet = nil }
             }
         }
         .overlay {

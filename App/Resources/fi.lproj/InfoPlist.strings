@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Circles to the Max";
+"Image" = "Kuva";
+"NSCameraUsageDescription" = "Circles muuntaa näkemäsi kohteet pisteiksi kameran avulla. Päätät itse, tallennatko tai jaatko teoksen.";
+"NSPhotoLibraryAddUsageDescription" = "Circles tallentaa viemäsi kuvat ja videot kuvakirjastoosi.";

@@ -4,6 +4,7 @@
 # Demos: home play photo emoji settings link camera video guess (default: home play photo guess).
 set -euo pipefail
 repo="$(cd "$(dirname "$0")/.." && pwd)"
+/usr/bin/python3 -IB "$repo/scripts/check-localizations.py" || exit 1
 out="${1:?output directory}"; shift || true
 demos=("$@"); [ ${#demos[@]} -eq 0 ] && demos=(home play photo guess)
 dd="${CIRCLES_DD:-/tmp/circles-dd-app}"

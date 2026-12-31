@@ -4,6 +4,7 @@
 set -uo pipefail
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 failed=()
+/usr/bin/python3 -IB "$repo/scripts/check-localizations.py" || exit 1
 for package in "$repo"/Packages/*/; do
   name="$(basename "$package")"
   [ -d "$package/Tests" ] || continue

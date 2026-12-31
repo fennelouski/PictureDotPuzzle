@@ -8,7 +8,7 @@ import UniformTypeIdentifiers
 
 /// Exports a reveal as a video, GIF or picture sized for where it is going, then shares the file.
 public struct ShareScreen: View {
-    private let draft: ShareDraft
+    private var draft: ShareDraft { editor.draft }
 
     @Environment(AppRouter.self) private var router
     @Environment(AppSettings.self) private var settings
@@ -17,28 +17,28 @@ public struct ShareScreen: View {
     @Environment(\.dynamicTypeSize) private var typeSize
 
     @State private var model = ShareModel()
-    @State private var caption: String
+    @State private var editor: ShareEditor
+    @State private var showJourneyCaptions: Bool
     @State private var poster: Poster?
-    @State private var posterFailed = false
     @State private var fold = FoldGeometry.none
     @State private var showsFileExporter = false
     // CirclesModel has its own AppStorage type, so the SwiftUI one is spelled out.
     @SwiftUI.AppStorage("exportHEVC") private var usesHEVC = false
 
     public init(draft: ShareDraft) {
-        self.draft = draft
-        _caption = State(initialValue: draft.segments.first?.caption ?? "")
+        _editor = State(initialValue: ShareEditor(draft: draft))
+        _showJourneyCaptions = State(initialValue: draft.segments.contains { $0.caption != nil })
     }
 
     public var body: some View {
         NavigationStack {
             layout
                 .readFold(into: $fold)
-                .navigationTitle("Share")
+                .navigationTitle(String(localized: "Share"))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .confirmationAction) {
-                        Button("Done") {
+                        Button(String(localized: "Done")) {
                             router.sheet = nil
                             dismiss()
                         }
@@ -50,7 +50,7 @@ public struct ShareScreen: View {
                       document: model.output.map { ExportedFile(url: $0.url) },
                       contentType: model.output.flatMap { UTType(filenameExtension: $0.url.pathExtension) } ?? .data,
                       defaultFilename: draft.title.isEmpty ? "Circles" : draft.title) { result in
-            if case .failure = result { model.note = "Could not save the file." }
+            if case .failure = result { model.note = String(localized: "Could not save the file.") }
         }
         .onDisappear { model.close() }
     }
@@ -88,7 +88,10 @@ public struct ShareScreen: View {
                     resultView(output)
                 } else {
                     Group {
-                        if draft.segments.count > 1 { journeyNote }
+                        if draft.segments.count > 1 {
+                            journeyNote
+                            captionOptions.circlesCard()
+                        }
                         formatPicker
                         options
                     }
@@ -116,9 +119,9 @@ public struct ShareScreen: View {
             Color(red: Double(draft.background.x), green: Double(draft.background.y), blue: Double(draft.background.z))
                 .aspectRatio(preset.aspectRatio, contentMode: .fit)
                 .overlay {
-                    if let poster, poster.presetID == preset.id {
-                        Image(decorative: poster.image, scale: 1).resizable()
-                    } else if posterFailed {
+                    if let image = currentPoster?.image {
+                        Image(decorative: image, scale: 1).resizable()
+                    } else if currentPoster != nil {
                         Image(systemName: "photo").font(.largeTitle).foregroundStyle(.secondary)
                     } else {
                         ProgressView()
@@ -127,7 +130,8 @@ public struct ShareScreen: View {
                 .clipShape(shape)
                 .overlay { shape.strokeBorder(.separator) }
                 .accessibilityElement()
-                .accessibilityLabel("Preview")
+                .accessibilityLabel(String(localized: "Preview"))
+                .accessibilityIdentifier(currentPoster?.image != nil ? "share-preview-ready" : "share-preview-pending")
                 .accessibilityAddTraits(.isImage)
             VStack(spacing: 2) {
                 Text(preset.sizeLabel).font(.subheadline.weight(.semibold)).monospacedDigit()
@@ -142,21 +146,20 @@ public struct ShareScreen: View {
         // Debounce typing and quick taps; the first render starts at once.
         if poster != nil { try? await Task.sleep(for: .milliseconds(250)) }
         guard !Task.isCancelled else { return }
+        let key = posterKey
         let request = makeRequest()
         let image = await Task.detached(priority: .userInitiated) { try? Exporter.poster(request) }.value
-        guard !Task.isCancelled else { return }
-        posterFailed = image == nil
-        if let image { poster = Poster(presetID: request.preset.id, image: image) }
+        guard !Task.isCancelled, key == posterKey else { return }
+        poster = Poster(key: key, image: image)
     }
 
     // MARK: Options
 
     private var journeyNote: some View {
         VStack(alignment: .leading, spacing: CirclesMetrics.spacingXS) {
-            Label("Journey of \(draft.segments.count) pictures", systemImage: "square.stack").font(.headline)
-            if preset.kind != .still {
-                Text("Fitted into under a minute.").font(.subheadline).foregroundStyle(.secondary)
-            }
+            Label(String(localized: "Journeys") + " · " + CirclesText.pictures(draft.segments.count), systemImage: "square.stack").font(.headline)
+            Text(preset.kind == .still ? String(localized: "Only the last picture will be saved.") : String(localized: "The preview shows the last picture."))
+                .font(.subheadline).foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -216,55 +219,84 @@ public struct ShareScreen: View {
     private var options: some View {
         @Bindable var settings = settings
         return VStack(spacing: CirclesMetrics.spacingM) {
-            SectionHeader("Options", systemImage: "slider.horizontal.3")
+            SectionHeader(String(localized: "Options"), systemImage: "slider.horizontal.3")
             VStack(alignment: .leading, spacing: CirclesMetrics.spacingM) {
                 if preset.kind != .still {
                     VStack(alignment: .leading, spacing: CirclesMetrics.spacingXS) {
                         ViewThatFits(in: .horizontal) {
                             HStack {
-                                Text("Length")
+                                Text(String(localized: "Length"))
                                 Spacer()
                                 Text(seconds(settings.exportSeconds)).foregroundStyle(.secondary).monospacedDigit()
                             }
                             VStack(alignment: .leading) {
-                                Text("Length")
+                                Text(String(localized: "Length"))
                                 Text(seconds(settings.exportSeconds)).foregroundStyle(.secondary).monospacedDigit()
                             }
                         }
                         .accessibilityHidden(true)
                         Slider(value: $settings.exportSeconds, in: 3...20, step: 1)
                             .frame(minHeight: CirclesMetrics.minTapTarget)
-                            .accessibilityLabel("Length")
+                            .accessibilityLabel(String(localized: "Length"))
                             .accessibilityValue(seconds(settings.exportSeconds))
                     }
                     Divider()
                 }
                 if preset.kind == .video {
-                    toggle("Sound", isOn: $settings.exportSound)
+                    toggle(String(localized: "Sound"), isOn: $settings.exportSound)
                 }
-                toggle("End on the photo", isOn: $settings.exportEndsWithPhoto)
-                toggle("Circles mark", isOn: $settings.exportWatermark)
-                if hasCaption {
-                    toggle("Caption", isOn: $settings.exportCaption)
-                    if settings.exportCaption {
-                        TextField("Caption", text: $caption, axis: .vertical)
-                            .textFieldStyle(.roundedBorder)
-                            .frame(minHeight: CirclesMetrics.minTapTarget)
-                    }
-                }
+                toggle(String(localized: "End on the photo"), isOn: $settings.exportEndsWithPhoto)
+                toggle(String(localized: "Circles mark"), isOn: $settings.exportWatermark)
+                if draft.segments.count == 1 { captionOptions }
                 if preset.kind == .video {
                     Divider()
-                    Text("File").frame(maxWidth: .infinity, alignment: .leading)
+                    Text(String(localized: "File")).frame(maxWidth: .infinity, alignment: .leading)
                     FlowLayout {
-                        Chip("Most compatible", isSelected: !usesHEVC) { usesHEVC = false }
-                        Chip("Smaller file", isSelected: usesHEVC) { usesHEVC = true }
+                        Chip(String(localized: "Most compatible"), isSelected: !usesHEVC) { usesHEVC = false }
+                        Chip(String(localized: "Smaller file"), isSelected: usesHEVC) { usesHEVC = true }
                     }
-                    Text(usesHEVC ? "HEVC. Some older apps cannot play it." : "H.264. Plays everywhere.")
+                    Text(usesHEVC ? String(localized: "HEVC. Some older apps cannot play it.") : String(localized: "H.264. Plays everywhere."))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
             }
             .circlesCard()
+        }
+    }
+
+    private var captionOptions: some View {
+        @Bindable var settings = settings
+        return VStack(alignment: .leading, spacing: CirclesMetrics.spacingS) {
+            toggle(String(localized: "Caption"), isOn: $settings.exportCaption)
+            if settings.exportCaption {
+                if draft.segments.count > 1 && preset.kind != .still {
+                    let count = editor.indices(for: preset).filter { editor.caption(at: $0, enabled: true) != nil }.count
+                    DisclosureGroup(isExpanded: $showJourneyCaptions) {
+                        Text(String(localized: "Turn off Caption to leave all captions out of this export."))
+                            .font(.footnote).foregroundStyle(.secondary)
+                        captionFields
+                    } label: {
+                        Text(count == 0 ? String(localized: "Add captions") : String(localized: "Edit captions") + " (\(count.formatted()))")
+                            .frame(minHeight: CirclesMetrics.minTapTarget)
+                    }
+                } else {
+                    captionFields
+                }
+            }
+        }
+    }
+
+    private var captionFields: some View {
+        ForEach(editor.indices(for: preset), id: \.self) { index in
+            VStack(alignment: .leading, spacing: CirclesMetrics.spacingXS) {
+                if draft.segments.count > 1 {
+                    Text(String(localized: "Picture") + " " + (index + 1).formatted()).font(.subheadline.weight(.semibold))
+                }
+                TextField(String(localized: "Caption"), text: $editor.captions[index], axis: .vertical)
+                    .textFieldStyle(.roundedBorder)
+                    .frame(minHeight: CirclesMetrics.minTapTarget)
+                    .accessibilityLabel(draft.segments.count > 1 ? String(localized: "Caption") + " · " + String(localized: "Picture") + " " + (index + 1).formatted() : String(localized: "Caption"))
+            }
         }
     }
 
@@ -277,22 +309,22 @@ public struct ShareScreen: View {
     @ViewBuilder private var actionBar: some View {
         switch model.phase {
         case .idle, .done:
-            CirclesPillButton("Export", fullWidth: true, action: startExport)
+            CirclesPillButton(String(localized: "Export"), fullWidth: true, action: startExport)
         case .exporting(let fraction):
             VStack(spacing: CirclesMetrics.spacingM) {
                 ProgressView(value: fraction) {
-                    Text("Exporting")
+                    Text(String(localized: "Exporting"))
                 } currentValueLabel: {
                     Text(fraction, format: .percent.precision(.fractionLength(0))).monospacedDigit()
                 }
-                CirclesPillButton("Cancel", prominent: false, fullWidth: true) { model.cancel() }
+                CirclesPillButton(String(localized: "Cancel"), prominent: false, fullWidth: true) { model.cancel() }
             }
         case .failed(let message):
             VStack(spacing: CirclesMetrics.spacingM) {
                 Label(message, systemImage: "exclamationmark.triangle.fill")
                     .font(.subheadline)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                CirclesPillButton("Retry", systemImage: "arrow.clockwise", fullWidth: true, action: startExport)
+                CirclesPillButton(String(localized: "Retry"), systemImage: "arrow.clockwise", fullWidth: true, action: startExport)
             }
         }
     }
@@ -300,38 +332,38 @@ public struct ShareScreen: View {
     private func resultView(_ output: ShareModel.Output) -> some View {
         VStack(spacing: CirclesMetrics.spacingL) {
             VStack(spacing: CirclesMetrics.spacingXS) {
-                Label("\(kindTitle(output.kind)) ready", systemImage: "checkmark.circle.fill").font(.title3.weight(.semibold))
+                Label(kindTitle(output.kind) + " · " + String(localized: "Ready"), systemImage: "checkmark.circle.fill").font(.title3.weight(.semibold))
                 Text(detail(output)).font(.subheadline).foregroundStyle(.secondary).monospacedDigit()
             }
             .multilineTextAlignment(.center)
             ShareLink(item: output.url) {
                 HStack(spacing: CirclesMetrics.spacingS) {
                     Image(systemName: "square.and.arrow.up").accessibilityHidden(true)
-                    Text("Share")
+                    Text(String(localized: "Share"))
                 }
             }
             .buttonStyle(CirclesPillButtonStyle(prominent: true, fullWidth: true))
             if model.canSaveToPhotos {
                 switch model.photos {
                 case .idle:
-                    CirclesPillButton("Save to Photos", systemImage: "square.and.arrow.down", prominent: false, fullWidth: true) {
+                    CirclesPillButton(String(localized: "Save to Photos"), systemImage: "square.and.arrow.down", prominent: false, fullWidth: true) {
                         model.saveToPhotos()
                     }
                 case .saving:
-                    CirclesPillButton("Saving", systemImage: "square.and.arrow.down", prominent: false, fullWidth: true) {}
+                    CirclesPillButton(String(localized: "Saving"), systemImage: "square.and.arrow.down", prominent: false, fullWidth: true) {}
                         .disabled(true)
                 case .saved:
-                    CirclesPillButton("Saved to Photos", systemImage: "checkmark", prominent: false, fullWidth: true) {}
+                    CirclesPillButton(String(localized: "Saved to Photos"), systemImage: "checkmark", prominent: false, fullWidth: true) {}
                         .disabled(true)
                 }
             }
-            CirclesPillButton("Save to Files", systemImage: "folder", prominent: false, fullWidth: true) {
+            CirclesPillButton(String(localized: "Save to Files"), systemImage: "folder", prominent: false, fullWidth: true) {
                 showsFileExporter = true
             }
             if let note = model.note {
                 Label(note, systemImage: "exclamationmark.triangle.fill").font(.subheadline)
             }
-            CirclesPillButton("Export another", systemImage: "arrow.counterclockwise", prominent: false, fullWidth: true) {
+            CirclesPillButton(String(localized: "Export another"), systemImage: "arrow.counterclockwise", prominent: false, fullWidth: true) {
                 model.exportAnother()
             }
         }
@@ -342,23 +374,7 @@ public struct ShareScreen: View {
     }
 
     private func makeRequest() -> ExportRequest {
-        let captioned = settings.exportCaption
-        var segments = draft.segments.map {
-            ExportSegment(image: $0.image, focus: $0.focus, grid: $0.grid, events: $0.events, caption: captioned ? $0.caption : nil)
-        }
-        if captioned, !segments.isEmpty {
-            // The field edits the first picture's caption; later pictures keep their own.
-            let text = caption.trimmingCharacters(in: .whitespacesAndNewlines)
-            segments[0].caption = text.isEmpty ? nil : text
-        }
-        var request = ExportRequest(segments: segments, style: draft.style, background: draft.background, preset: preset)
-        request.revealDuration = settings.exportSeconds
-        request.endsWithPhoto = settings.exportEndsWithPhoto
-        request.watermark = settings.exportWatermark ? "Circles" : nil
-        request.includeSound = settings.exportSound && preset.kind == .video
-        request.codec = usesHEVC ? .hevc : .h264
-        if segments.count > 1 { request.maxDuration = min(request.maxDuration, 59) }
-        return request
+        editor.request(preset: preset, settings: settings, usesHEVC: usesHEVC)
     }
 
     // MARK: Values
@@ -367,20 +383,21 @@ public struct ShareScreen: View {
         ExportPreset.all.first { $0.id == settings.lastPresetID } ?? .story
     }
 
-    private var hasCaption: Bool {
-        !caption.isEmpty || draft.segments.contains { !($0.caption ?? "").isEmpty }
+    /// Invalidate the displayed image immediately, including when captions are turned off.
+    private var currentPoster: Poster? {
+        poster?.key == posterKey ? poster : nil
     }
 
-    /// Everything the poster depends on. A change restarts the debounced render.
     private var posterKey: [String] {
-        [preset.id, caption, "\(settings.exportCaption)\(settings.exportEndsWithPhoto)\(settings.exportWatermark)"]
+        [draft.id.uuidString, preset.id, "\(settings.exportWatermark)"] +
+            editor.indices(for: preset).map { editor.caption(at: $0, enabled: settings.exportCaption) ?? "" }
     }
 
     private func kindTitle(_ kind: ExportPreset.Kind) -> String {
         switch kind {
-        case .video: "Video"
+        case .video: String(localized: "Video")
         case .gif: "GIF"
-        case .still: "Picture"
+        case .still: String(localized: "Picture")
         }
     }
 
@@ -404,7 +421,7 @@ public struct ShareScreen: View {
 }
 
 private struct Poster {
-    let presetID: String
-    let image: CGImage
+    let key: [String]
+    let image: CGImage?
 }
 #endif

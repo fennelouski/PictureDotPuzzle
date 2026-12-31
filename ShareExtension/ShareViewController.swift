@@ -53,7 +53,7 @@ final class ShareViewController: UIViewController {
         }
         // "Unsupported" is not worth a note here: a link often arrives with a title that has no link in it.
         let partial = summary.failure.map { $0 > .unsupported } ?? false
-        state = .done(detail: partial ? "Some items could not be added." : nil)
+        state = .done(detail: partial ? String(localized: "Some items could not be added.") : nil)
         UIAccessibility.post(notification: .screenChanged, argument: nil)
         // Leave the success message up until the user finishes. A Share extension
         // does not launch its containing app; the shared inbox is read when Circles opens.
@@ -83,26 +83,36 @@ private struct ShareView: View {
     let close: () -> Void
 
     var body: some View {
+        ViewThatFits(in: .vertical) {
+            content.fixedSize(horizontal: false, vertical: true)
+            ScrollView { content }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color(.systemBackground))
+        .animation(.default, value: state)
+    }
+
+    private var content: some View {
         VStack(spacing: 16) {
             switch state {
             case .working:
                 ProgressView().controlSize(.large)
-                Text("Adding to Circles").font(.headline)
-                Button("Cancel", action: close)
+                Text(String(localized: "Adding to Circles")).font(.headline)
+                Button(String(localized: "Cancel"), action: close)
             case .done(let detail):
                 Image(systemName: "checkmark.circle.fill")
                     .font(.system(size: 52))
                     .foregroundStyle(.green)
                     .accessibilityHidden(true)
-                Text("Added to Circles").font(.title3.weight(.semibold))
+                Text(String(localized: "Added to Circles")).font(.title3.weight(.semibold))
                 if let detail {
                     Text(detail).font(.subheadline).foregroundStyle(.secondary)
                 }
-                Text("Open Circles to reveal your pictures.")
+                Text(String(localized: "Open Circles to reveal your pictures."))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                 Button(action: close) {
-                    Text("Done").frame(maxWidth: 260)
+                    Text(String(localized: "Done")).frame(maxWidth: 260)
                 }
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
@@ -113,7 +123,7 @@ private struct ShareView: View {
                     .accessibilityHidden(true)
                 Text(reason).font(.headline)
                 Button(action: close) {
-                    Text("Close").frame(maxWidth: 260)
+                    Text(String(localized: "Close")).frame(maxWidth: 260)
                 }
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
@@ -121,9 +131,7 @@ private struct ShareView: View {
         }
         .multilineTextAlignment(.center)
         .padding(24)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color(.systemBackground))
-        .animation(.default, value: state)
+        .frame(maxWidth: .infinity)
     }
 }
 
@@ -140,10 +148,10 @@ private nonisolated enum ShareImport {
 
         var message: String {
             switch self {
-            case .unsupported: return "Circles can add images and web links."
-            case .failed: return "Could not add that item."
-            case .tooLarge: return "That image is too large."
-            case .unavailable: return "Sharing to Circles is not available."
+            case .unsupported: return String(localized: "Circles can add images and web links.")
+            case .failed: return String(localized: "Could not add that item.")
+            case .tooLarge: return String(localized: "That image is too large.")
+            case .unavailable: return String(localized: "Sharing to Circles is not available.")
             }
         }
     }

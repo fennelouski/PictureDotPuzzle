@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Circles to the Max";
+"Image" = "Obraz";
+"NSCameraUsageDescription" = "Circles używa aparatu, by zamienić to, co widzisz, w kropki. Ty decydujesz, czy zapisać lub udostępnić pracę.";
+"NSPhotoLibraryAddUsageDescription" = "Circles zachowuje eksportowane obrazy i filmy w bibliotece zdjęć.";

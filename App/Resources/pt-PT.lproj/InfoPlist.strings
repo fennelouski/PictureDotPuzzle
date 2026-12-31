@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Circles to the Max";
+"Image" = "Imagem";
+"NSCameraUsageDescription" = "O Circles usa a câmara para transformar o que vê em pontos. Decida se pretende guardar ou partilhar a sua criação.";
+"NSPhotoLibraryAddUsageDescription" = "O Circles guarda na fototeca as imagens e os vídeos que exporta.";

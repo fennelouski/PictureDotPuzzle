@@ -59,9 +59,9 @@ public enum ExportError: Error, LocalizedError {
 
     public var errorDescription: String? {
         switch self {
-        case .noSegments: "There is no picture to export."
-        case .rendererUnavailable: "This device cannot draw the export."
-        case .cannotWrite(let reason): "The file could not be written. \(reason)"
+        case .noSegments: String(localized: "There is no picture to export.")
+        case .rendererUnavailable: String(localized: "This device cannot draw the export.")
+        case .cannotWrite(let reason): String(localized: "Could not save the file.") + " " + reason
         }
     }
 }

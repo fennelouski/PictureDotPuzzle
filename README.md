@@ -14,6 +14,11 @@ open Circles.xcodeproj
 
 Scheme `Circles` builds the app with its share extension for iPhone, iPad and Mac Catalyst.
 
+## Localization
+
+Circles and its share extension support 57 locales. Each target checks its bundled translations before building.
+Run `scripts/check-localizations.py` to check coverage and `scripts/localization-smoke.sh` to exercise Foundation language selection, formatting and compact label widths on a Mac.
+
 ## Test
 
 ```sh

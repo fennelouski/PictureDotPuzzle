@@ -11,16 +11,16 @@ public enum ShapeKind: String, CaseIterable, Codable, Sendable, Identifiable {
 
     public var title: String {
         switch self {
-        case .circle: "Circle"
-        case .squircle: "Squircle"
-        case .square: "Square"
-        case .diamond: "Diamond"
-        case .hexagon: "Hexagon"
-        case .triangle: "Triangle"
-        case .star: "Star"
-        case .heart: "Heart"
-        case .flower: "Flower"
-        case .drop: "Drop"
+        case .circle: String(localized: "Circle")
+        case .squircle: String(localized: "Squircle")
+        case .square: String(localized: "Square")
+        case .diamond: String(localized: "Diamond")
+        case .hexagon: String(localized: "Hexagon")
+        case .triangle: String(localized: "Triangle")
+        case .star: String(localized: "Star")
+        case .heart: String(localized: "Heart")
+        case .flower: String(localized: "Flower")
+        case .drop: String(localized: "Drop")
         }
     }
 
@@ -49,12 +49,12 @@ public enum DotStyle: String, CaseIterable, Codable, Sendable, Identifiable {
 
     public var title: String {
         switch self {
-        case .flat: "Flat"
-        case .glossy: "Glossy"
-        case .neon: "Neon"
-        case .outline: "Outline"
-        case .halftone: "Halftone"
-        case .paper: "Paper"
+        case .flat: String(localized: "Flat")
+        case .glossy: String(localized: "Glossy")
+        case .neon: String(localized: "Neon")
+        case .outline: String(localized: "Outline")
+        case .halftone: String(localized: "Halftone")
+        case .paper: String(localized: "Paper")
         }
     }
 
@@ -79,12 +79,12 @@ public enum ColorFilter: String, CaseIterable, Codable, Sendable, Identifiable {
 
     public var title: String {
         switch self {
-        case .none: "Original"
-        case .mono: "Mono"
-        case .vivid: "Vivid"
-        case .pastel: "Pastel"
-        case .warm: "Warm"
-        case .cool: "Cool"
+        case .none: String(localized: "Original")
+        case .mono: String(localized: "Mono")
+        case .vivid: String(localized: "Vivid")
+        case .pastel: String(localized: "Pastel")
+        case .warm: String(localized: "Warm")
+        case .cool: String(localized: "Cool")
         }
     }
 }
@@ -102,10 +102,10 @@ public enum Backdrop: String, CaseIterable, Codable, Sendable, Identifiable {
 
     public var title: String {
         switch self {
-        case .auto: "Match"
-        case .black: "Black"
-        case .white: "White"
-        case .blur: "Blur"
+        case .auto: String(localized: "Match")
+        case .black: String(localized: "Black")
+        case .white: String(localized: "White")
+        case .blur: String(localized: "Blur")
         }
     }
 }
@@ -122,12 +122,12 @@ public enum RevealOrder: String, CaseIterable, Codable, Sendable, Identifiable {
 
     public var title: String {
         switch self {
-        case .random: "Random"
-        case .centerOut: "Center out"
-        case .topDown: "Top down"
-        case .spiral: "Spiral"
-        case .smart: "Subject first"
-        case .depth: "Near first"
+        case .random: String(localized: "Random")
+        case .centerOut: String(localized: "Center out")
+        case .topDown: String(localized: "Top down")
+        case .spiral: String(localized: "Spiral")
+        case .smart: String(localized: "Subject first")
+        case .depth: String(localized: "Near first")
         }
     }
 
@@ -165,12 +165,12 @@ public enum CanvasAspect: String, CaseIterable, Codable, Sendable, Identifiable 
 
     public var title: String {
         switch self {
-        case .square: "Square"
-        case .portrait45: "Portrait 4:5"
-        case .portrait34: "Portrait 3:4"
-        case .story916: "Story 9:16"
-        case .landscape43: "Landscape 4:3"
-        case .landscape169: "Wide 16:9"
+        case .square: String(localized: "Square")
+        case .portrait45: String(localized: "Portrait 4:5")
+        case .portrait34: String(localized: "Portrait 3:4")
+        case .story916: String(localized: "Story 9:16")
+        case .landscape43: String(localized: "Landscape 4:3")
+        case .landscape169: String(localized: "Wide 16:9")
         }
     }
 

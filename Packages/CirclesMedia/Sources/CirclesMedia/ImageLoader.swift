@@ -8,11 +8,11 @@ public enum ImageLoadError: Error, LocalizedError, Equatable {
 
     public var errorDescription: String? {
         switch self {
-        case .unreadable: return "Could not read this file."
-        case .notAnImage: return "This is not an image."
-        case .emptyImage: return "This image is empty."
-        case .tooLarge: return "This image is too large."
-        case .decodeFailed: return "Could not open this image."
+        case .unreadable: return String(localized: "Could not read this file.")
+        case .notAnImage: return String(localized: "This is not an image.")
+        case .emptyImage: return String(localized: "This image is empty.")
+        case .tooLarge: return String(localized: "This image is too large.")
+        case .decodeFailed: return String(localized: "Could not open this image.")
         }
     }
 }

@@ -27,6 +27,20 @@ public enum PictureSource: Codable, Sendable, Hashable {
     }
 }
 
+extension Piece {
+    /// Keep imported filenames and user text verbatim.
+    public var displayTitle: String {
+        switch source {
+        case .pack(let item): return item.displayTitle
+        case .emoji(let symbols):
+            guard let first = symbols.first else { return title }
+            return EmojiBank.all.first { $0.emoji == String(first) }?.localizedName ?? title
+        case .bundled("SampleVase.jpg"): return String(localized: "Flowers")
+        case .bundled, .file: return title
+        }
+    }
+}
+
 /// One picture in a play session.
 public struct SessionItem: Identifiable, Sendable, Hashable, Codable {
     public var id: UUID
@@ -43,7 +57,7 @@ public struct SessionItem: Identifiable, Sendable, Hashable, Codable {
     }
 
     public init(_ item: PackItem) {
-        self.init(title: item.title, source: .pack(item))
+        self.init(title: item.displayTitle, source: .pack(item))
     }
 }
 
@@ -89,13 +103,6 @@ public struct PictureInfo: @unchecked Sendable {
     public var availableOrders: [RevealOrder] {
         RevealOrder.allCases.filter { $0 != .depth || depth != nil }
     }
-
-    /// One line describing where and when the picture was taken, for export captions.
-    public var caption: String? {
-        guard let metadata else { return nil }
-        let parts = [metadata.dateSummary, metadata.coordinateSummary].compactMap { $0 }
-        return parts.isEmpty ? nil : parts.joined(separator: "  ·  ")
-    }
 }
 
 /// Files the app keeps: imported pictures and saved pieces.
@@ -121,7 +128,7 @@ public enum PictureError: Error, LocalizedError, Equatable {
 
     public var errorDescription: String? {
         switch self {
-        case .missing: "This picture is no longer on the device."
+        case .missing: String(localized: "This picture is no longer on the device.")
         case .unreadable(let reason): reason
         }
     }
@@ -147,12 +154,12 @@ public enum PictureLoader {
             return analyse(image, title: item.title, metadata: nil, originalData: nil, generated: true)
         case .emoji(let text):
             let emojis = EmojiRenderer.emojis(in: text)
-            guard !emojis.isEmpty else { throw PictureError.unreadable("Type at least one emoji.") }
+            guard !emojis.isEmpty else { throw PictureError.unreadable(String(localized: "Type at least one emoji.")) }
             let image = emojis.count == 1
                 ? EmojiRenderer.render(emoji: emojis[0], pixelSize: generatedSize, backdrop: .auto)
                 : EmojiRenderer.compose(emojis: Array(emojis.prefix(24)), pixelSize: generatedSize, backdrop: .auto,
                                         layout: emojis.count <= 4 ? .row : .grid, seed: UInt64(text.unicodeScalars.reduce(7) { $0 &* 31 &+ Int($1.value) } & 0xFFFF))
-            guard let image else { throw PictureError.unreadable("That emoji could not be drawn.") }
+            guard let image else { throw PictureError.unreadable(String(localized: "That emoji could not be drawn.")) }
             return analyse(image, title: item.title, metadata: nil, originalData: nil, generated: true)
         case .bundled(let name):
             guard let url = Bundle.main.url(forResource: name, withExtension: nil) else { throw PictureError.missing }
@@ -171,9 +178,9 @@ public enum PictureLoader {
             let loaded = try ImageLoader.load(data: data, maxPixel: 2048)
             return analyse(loaded.cgImage, title: title, metadata: loaded.metadata, originalData: data, generated: false)
         } catch let error as ImageLoadError {
-            throw PictureError.unreadable(error.errorDescription ?? "This picture could not be opened.")
+            throw PictureError.unreadable(error.errorDescription ?? String(localized: "This picture could not be opened."))
         } catch {
-            throw PictureError.unreadable("This picture could not be opened.")
+            throw PictureError.unreadable(String(localized: "This picture could not be opened."))
         }
     }
 
@@ -202,11 +209,11 @@ public enum PictureLoader {
 
     /// Stores image bytes from outside the app (photo picker, share extension, paste, drop, download)
     /// and returns an item that plays them. Throws if the bytes are not a readable image.
-    public static func importImage(data: Data, title: String = "Photo") throws -> SessionItem {
+    public static func importImage(data: Data, title: String = String(localized: "Photo")) throws -> SessionItem {
         do {
             _ = try ImageLoader.load(data: data, maxPixel: 64) // validates without a full decode
         } catch let error as ImageLoadError {
-            throw PictureError.unreadable(error.errorDescription ?? "That is not a picture Circles can open.")
+            throw PictureError.unreadable(error.errorDescription ?? String(localized: "That is not a picture Circles can open."))
         }
         let type = CGImageSourceCreateWithData(data as CFData, nil).flatMap { CGImageSourceGetType($0) as String? }
         let ext = type.flatMap { UTType($0)?.preferredFilenameExtension } ?? "img"
@@ -220,7 +227,7 @@ public enum PictureLoader {
     /// Stores an in-memory image (camera frame, rendered sticker) as a JPEG and returns an item for it.
     public static func importImage(_ image: CGImage, title: String) throws -> SessionItem {
         guard let data = encode(image, type: .jpeg, quality: 0.92) else {
-            throw PictureError.unreadable("That picture could not be saved.")
+            throw PictureError.unreadable(String(localized: "That picture could not be saved."))
         }
         return try importImage(data: data, title: title)
     }
@@ -229,23 +236,28 @@ public enum PictureLoader {
     public static func importRemote(_ url: URL) async throws -> SessionItem {
         let fetched = try await RemoteImageFetcher().fetch(url)
         let host = fetched.finalURL.host.map { $0.hasPrefix("www.") ? String($0.dropFirst(4)) : $0 }
-        return try importImage(data: fetched.data, title: host ?? "Web picture")
+        return try importImage(data: fetched.data, title: host ?? String(localized: "Web picture"))
     }
 
     /// Imports everything the share extension left in the shared inbox, removing each item as it is handled.
     /// Returns the playable items and how many could not be opened.
     public static func drainInbox(_ inbox: SharedInbox = .preferred()) async -> (items: [SessionItem], failed: Int) {
+        await drainInbox(inbox, entries: inbox.pending(), loadLink: importRemote)
+    }
+
+    static func drainInbox(_ inbox: SharedInbox, entries: [InboxItem],
+                           loadLink: (URL) async throws -> SessionItem) async -> (items: [SessionItem], failed: Int) {
         var items: [SessionItem] = []
         var failed = 0
-        for entry in inbox.pending() {
+        for entry in entries {
             defer { inbox.remove(entry) }
             do {
                 switch entry.kind {
                 case .image:
                     guard let data = inbox.data(for: entry) else { failed += 1; continue }
-                    items.append(try importImage(data: data, title: "Shared photo"))
+                    items.append(try importImage(data: data, title: String(localized: "Shared photo")))
                 case .link(let url):
-                    items.append(try await importRemote(url))
+                    items.append(try await loadLink(url))
                 }
             } catch {
                 failed += 1

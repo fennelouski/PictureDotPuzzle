@@ -6,6 +6,11 @@ public struct EmojiEntry: Sendable, Hashable, Codable {
     public let name: String
     public let category: String
 
+    /// Keep the original name and category stable for seeded play and equality.
+    public var localizedName: String {
+        NSLocalizedString("emoji." + emoji, value: name, comment: "Emoji answer and VoiceOver name")
+    }
+
     public init(emoji: String, name: String, category: String) {
         self.emoji = emoji
         self.name = name

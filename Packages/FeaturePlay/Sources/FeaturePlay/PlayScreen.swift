@@ -26,7 +26,8 @@ public struct PlayScreen: View {
     @State private var hasLoaded = false
     @State private var isRestoring = false
     @State private var finishRequested = false
-    @State private var caption: String?
+    @State private var selectedCaption: FunSuggestion?
+    @State private var loadedItemID: UUID?
     @State private var segments: [UUID: ShareSegment] = [:]
     @State private var finish: Finish?
     @State private var confetti = 0
@@ -85,17 +86,17 @@ public struct PlayScreen: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .background { save() }
         }
-        .confirmationDialog("Start over?", isPresented: $confirmStartOver, titleVisibility: .visible) {
-            Button("Start over", role: .destructive) { startOver() }
+        .confirmationDialog(String(localized: "Start over?"), isPresented: $confirmStartOver, titleVisibility: .visible) {
+            Button(String(localized: "Start over"), role: .destructive) { startOver() }
         } message: {
-            Text("This picture goes back to one dot.")
+            Text(String(localized: "This picture goes back to one dot."))
         }
-        .confirmationDialog("Change the canvas?", isPresented: aspectDialog, titleVisibility: .visible) {
-            Button("Change and start over", role: .destructive) {
+        .confirmationDialog(String(localized: "Change the canvas?"), isPresented: aspectDialog, titleVisibility: .visible) {
+            Button(String(localized: "Change and start over"), role: .destructive) {
                 if let pendingAspect { applyAspect(pendingAspect) }
             }
         } message: {
-            Text("This picture goes back to one dot.")
+            Text(String(localized: "This picture goes back to one dot."))
         }
     }
 
@@ -109,7 +110,7 @@ public struct PlayScreen: View {
         ZStack {
             CanvasView(controller: controller).hoverReveals(settings.hoverReveals)
             if info == nil {
-                ProgressView().controlSize(.large).accessibilityLabel("Loading picture")
+                ProgressView().controlSize(.large).accessibilityLabel(String(localized: "Loading picture"))
             }
             if confetti > 0 {
                 ConfettiBurst().id(confetti).allowsHitTesting(false)
@@ -134,9 +135,9 @@ public struct PlayScreen: View {
         HStack(spacing: CirclesMetrics.spacingS) {
             Image(systemName: "hand.tap").accessibilityHidden(true)
             #if targetEnvironment(macCatalyst)
-            Text("Click the dot")
+            Text(String(localized: "Click the dot"))
             #else
-            Text("Touch the dot")
+            Text(String(localized: "Touch the dot"))
             #endif
         }
         .font(.subheadline.weight(.semibold))
@@ -160,12 +161,12 @@ public struct PlayScreen: View {
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
             if session.hasNext {
-                CirclesPillButton("Next picture", systemImage: "chevron.right") {
+                CirclesPillButton(String(localized: "Next picture"), systemImage: "chevron.forward") {
                     loadError = nil
                     session.index += 1
                 }
             }
-            CirclesPillButton("Close", prominent: !session.hasNext) { close() }
+            CirclesPillButton(String(localized: "Close"), prominent: !session.hasNext) { close() }
         }
         .padding(CirclesMetrics.spacingXL)
         .readableWidth(420)
@@ -181,13 +182,13 @@ public struct PlayScreen: View {
         VStack(spacing: CirclesMetrics.spacingS) {
             GlassGroup {
                 HStack(spacing: CirclesMetrics.spacingS) {
-                    CirclesIconButton(systemImage: "xmark", label: "Close") { close() }
+                    CirclesIconButton(systemImage: "xmark", label: String(localized: "Close")) { close() }
                         .keyboardShortcut(.cancelAction)
                     VStack(alignment: .leading, spacing: 2) {
                         // The journey title, not the picture's: that would give the picture away.
                         Text(session.title).font(.headline)
                         if session.isJourney {
-                            Text("\(session.index + 1) of \(session.items.count)")
+                            Text(CirclesText.position(session.index + 1, session.items.count))
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                         }
@@ -196,8 +197,8 @@ public struct PlayScreen: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityElement(children: .combine)
                     ProgressBadge(controller: controller) { autoFinishIfNeeded() }
-                    CirclesIconButton(systemImage: "square.and.arrow.up", label: "Share") { share(journey: false) }
-                        .disabled(info == nil)
+                    CirclesIconButton(systemImage: "square.and.arrow.up", label: String(localized: "Share")) { share(journey: false) }
+                        .disabled(!pictureReady)
                 }
             }
             if session.isJourney { journeyRow }
@@ -206,7 +207,7 @@ public struct PlayScreen: View {
 
     private var journeyRow: some View {
         HStack(spacing: CirclesMetrics.spacingS) {
-            CirclesIconButton(systemImage: "chevron.left", label: "Previous picture") { go(-1) }
+            CirclesIconButton(systemImage: "chevron.backward", label: String(localized: "Previous picture")) { go(-1) }
                 .disabled(!session.hasPrevious || isBusy)
             FlowLayout(spacing: 6, lineSpacing: 6) {
                 ForEach(session.items.indices, id: \.self) { index in
@@ -220,8 +221,9 @@ public struct PlayScreen: View {
             }
             .frame(maxWidth: .infinity)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel("Picture \(session.index + 1) of \(session.items.count), \(session.finished.count) finished")
-            CirclesIconButton(systemImage: "chevron.right", label: "Next picture") { go(1) }
+            .accessibilityLabel(String(localized: "Picture") + " " + CirclesText.position(session.index + 1, session.items.count)
+                + ", " + String(localized: "Finished") + " " + session.finished.count.formatted())
+            CirclesIconButton(systemImage: "chevron.forward", label: String(localized: "Next picture")) { go(1) }
                 .disabled(!session.hasNext || isBusy)
         }
     }
@@ -242,18 +244,18 @@ public struct PlayScreen: View {
                     } else if info != nil {
                         suggestions
                         primaryRow
-                        SectionHeader("Shape")
+                        SectionHeader(String(localized: "Shape"))
                         chips(ShapeKind.allCases, title: \.title, symbol: \.symbolName, selected: settings.style.shape, wraps: false) { shape in
                             updateStyle { $0.shape = shape }
                         }
-                        SectionHeader("Style")
+                        SectionHeader(String(localized: "Style"))
                         chips(DotStyle.allCases, title: \.title, symbol: \.symbolName, selected: settings.style.style, wraps: false) { style in
                             updateStyle { $0.style = style }
                         }
                         DisclosureGroup(isExpanded: $showMore) {
                             more.padding(.top, CirclesMetrics.spacingS)
                         } label: {
-                            Text("More")
+                            Text(String(localized: "More"))
                                 .font(.headline)
                                 .frame(minHeight: CirclesMetrics.minTapTarget)
                         }
@@ -270,17 +272,17 @@ public struct PlayScreen: View {
     private var primaryRow: some View {
         let auto = controller.isAutoRevealing
         return FlowLayout {
-            CirclesPillButton(auto ? "Pause" : "Auto reveal", systemImage: auto ? "pause.fill" : "play.fill") { toggleAuto() }
-            CirclesPillButton("Finish", systemImage: "checkmark.circle", prominent: false) { finishNow() }
-            CirclesPillButton("Start over", systemImage: "arrow.counterclockwise", prominent: false) { requestStartOver() }
+            CirclesPillButton(auto ? String(localized: "Pause") : String(localized: "Auto reveal"), systemImage: auto ? "pause.fill" : "play.fill") { toggleAuto() }
+            CirclesPillButton(String(localized: "Finish"), systemImage: "checkmark.circle", prominent: false) { finishNow() }
+            CirclesPillButton(String(localized: "Start over"), systemImage: "arrow.counterclockwise", prominent: false) { requestStartOver() }
             Button {} label: {
                 HStack(spacing: CirclesMetrics.spacingS) {
                     Image(systemName: "eye").accessibilityHidden(true)
-                    Text("Peek")
+                    Text(String(localized: "Peek"))
                 }
             }
             .buttonStyle(HoldStyle { peek($0) })
-            .accessibilityHint("Hold to see the picture")
+            .accessibilityHint(String(localized: "Hold to see the picture"))
         }
     }
 
@@ -288,18 +290,18 @@ public struct PlayScreen: View {
     private var rail: some View {
         let auto = controller.isAutoRevealing
         return VStack(spacing: CirclesMetrics.spacingS) {
-            CirclesIconButton(systemImage: auto ? "pause" : "play", label: auto ? "Pause" : "Auto reveal", isActive: auto) { toggleAuto() }
-            CirclesIconButton(systemImage: "checkmark.circle", label: "Finish") { finishNow() }
-            CirclesIconButton(systemImage: "arrow.counterclockwise", label: "Start over") { requestStartOver() }
+            CirclesIconButton(systemImage: auto ? "pause" : "play", label: auto ? String(localized: "Pause") : String(localized: "Auto reveal"), isActive: auto) { toggleAuto() }
+            CirclesIconButton(systemImage: "checkmark.circle", label: String(localized: "Finish")) { finishNow() }
+            CirclesIconButton(systemImage: "arrow.counterclockwise", label: String(localized: "Start over")) { requestStartOver() }
             Button {} label: { Image(systemName: "eye") }
                 .buttonStyle(HoldStyle { peek($0) })
-                .accessibilityLabel("Peek")
-                .accessibilityHint("Hold to see the picture")
+                .accessibilityLabel(String(localized: "Peek"))
+                .accessibilityHint(String(localized: "Hold to see the picture"))
             Menu {
-                Picker("Shape", selection: Binding(get: { settings.style.shape }, set: { shape in updateStyle { $0.shape = shape } })) {
+                Picker(String(localized: "Shape"), selection: Binding(get: { settings.style.shape }, set: { shape in updateStyle { $0.shape = shape } })) {
                     ForEach(ShapeKind.allCases) { Label($0.title, systemImage: $0.symbolName).tag($0) }
                 }
-                Picker("Style", selection: Binding(get: { settings.style.style }, set: { style in updateStyle { $0.style = style } })) {
+                Picker(String(localized: "Style"), selection: Binding(get: { settings.style.style }, set: { style in updateStyle { $0.style = style } })) {
                     ForEach(DotStyle.allCases) { Label($0.title, systemImage: $0.symbolName).tag($0) }
                 }
             } label: {
@@ -308,34 +310,34 @@ public struct PlayScreen: View {
                     .frame(width: CirclesMetrics.minTapTarget, height: CirclesMetrics.minTapTarget)
                     .background(.fill.tertiary, in: Circle())
             }
-            .accessibilityLabel("Shape and style")
+            .accessibilityLabel(String(localized: "Shape and style"))
         }
     }
 
     private var more: some View {
         VStack(alignment: .leading, spacing: CirclesMetrics.spacingM) {
-            SectionHeader("Color")
+            SectionHeader(String(localized: "Color"))
             chips(ColorFilter.allCases, title: \.title, selected: settings.style.filter) { filter in
                 updateStyle { $0.filter = filter }
             }
-            SectionHeader("Backdrop")
+            SectionHeader(String(localized: "Backdrop"))
             chips(Backdrop.allCases, title: \.title, selected: settings.style.backdrop) { backdrop in
                 updateStyle { $0.backdrop = backdrop }
             }
-            slider("Gap", value: Binding(get: { settings.style.gap }, set: { gap in updateStyle { $0.gap = gap } }),
-                   range: 0...0.4, text: "\(Int((settings.style.gap * 100).rounded()))%")
-            slider("Roundness", value: Binding(get: { settings.style.roundness }, set: { value in updateStyle { $0.roundness = value } }),
-                   range: 0...1, text: "\(Int((settings.style.roundness * 100).rounded()))%")
-            Toggle("Motion", isOn: Binding(get: { settings.style.motion }, set: { motion in updateStyle { $0.motion = motion } }))
+            slider(String(localized: "Gap"), value: Binding(get: { settings.style.gap }, set: { gap in updateStyle { $0.gap = gap } }),
+                   range: 0...0.4, text: settings.style.gap.formatted(.percent.precision(.fractionLength(0))))
+            slider(String(localized: "Roundness"), value: Binding(get: { settings.style.roundness }, set: { value in updateStyle { $0.roundness = value } }),
+                   range: 0...1, text: settings.style.roundness.formatted(.percent.precision(.fractionLength(0))))
+            Toggle(String(localized: "Motion"), isOn: Binding(get: { settings.style.motion }, set: { motion in updateStyle { $0.motion = motion } }))
                 .frame(minHeight: CirclesMetrics.minTapTarget)
-            SectionHeader("Canvas")
+            SectionHeader(String(localized: "Canvas"))
             chips(CanvasAspect.allCases, title: \.title, symbol: \.symbolName, selected: session.aspect) { requestAspect($0) }
-            SectionHeader("Reveal order")
+            SectionHeader(String(localized: "Reveal order"))
             chips(info?.availableOrders ?? RevealOrder.allCases, title: \.title, symbol: \.symbolName, selected: settings.revealOrder) {
                 settings.revealOrder = $0
             }
-            slider("Auto reveal", value: Binding(get: { settings.autoRevealSeconds }, set: { settings.autoRevealSeconds = $0.rounded() }),
-                   range: 2...30, text: "\(Int(settings.autoRevealSeconds)) seconds")
+            slider(String(localized: "Auto reveal"), value: Binding(get: { settings.autoRevealSeconds }, set: { settings.autoRevealSeconds = $0.rounded() }),
+                   range: 2...30, text: CirclesText.seconds(settings.autoRevealSeconds))
         }
     }
 
@@ -382,8 +384,8 @@ public struct PlayScreen: View {
         if settings.showSuggestions, !hideSuggestions, let list = info?.suggestions, !list.isEmpty {
             VStack(alignment: .leading, spacing: CirclesMetrics.spacingS) {
                 HStack(spacing: CirclesMetrics.spacingS) {
-                    SectionHeader("Ideas", systemImage: "lightbulb")
-                    CirclesIconButton(systemImage: "xmark", label: "Hide ideas") { hideSuggestions = true }
+                    SectionHeader(String(localized: "Ideas"), systemImage: "lightbulb")
+                    CirclesIconButton(systemImage: "xmark", label: String(localized: "Hide ideas")) { hideSuggestions = true }
                 }
                 ScrollView(.horizontal) {
                     HStack(alignment: .top, spacing: CirclesMetrics.spacingS) {
@@ -396,7 +398,7 @@ public struct PlayScreen: View {
     }
 
     private func suggestionChip(_ suggestion: FunSuggestion) -> some View {
-        let isApplied = applied.contains(suggestion.id)
+        let isApplied = applied.contains(suggestion.id) || selectedCaption == suggestion
         let shape = RoundedRectangle(cornerRadius: CirclesMetrics.cornerPill, style: .continuous)
         return Button { apply(suggestion) } label: {
             HStack(spacing: CirclesMetrics.spacingS) {
@@ -419,11 +421,12 @@ public struct PlayScreen: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isApplied ? .isSelected : [])
+        .disabled(!pictureReady)
     }
 
     private func apply(_ suggestion: FunSuggestion) {
+        guard pictureReady else { return }
         Haptics.shared.select()
-        applied.insert(suggestion.id)
         switch suggestion.action {
         case .shape(let raw):
             if let shape = ShapeKind(rawValue: raw) { updateStyle { $0.shape = shape } }
@@ -433,9 +436,11 @@ public struct PlayScreen: View {
             if let order = RevealOrder(rawValue: raw) { settings.revealOrder = order }
         case .canvas(let raw):
             if let aspect = CanvasAspect(rawValue: raw) { requestAspect(aspect) }
-        case .caption(let text):
-            caption = text
+        case .caption:
+            selectedCaption = selectedCaption == suggestion ? nil : suggestion
+            return
         }
+        applied.insert(suggestion.id)
     }
 
     // MARK: Finish card
@@ -446,22 +451,24 @@ public struct PlayScreen: View {
                 .font(.title)
                 .foregroundStyle(.tint)
                 .accessibilityHidden(true)
-            Text(finish == .journey ? "Journey complete" : session.current.title)
+            Text(finish == .journey ? String(localized: "Journey complete") : session.current.title)
                 .font(.title3.weight(.semibold))
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
             if finish == .journey {
-                CirclesPillButton("Share journey", systemImage: "square.and.arrow.up", fullWidth: true) { share(journey: true) }
-                CirclesPillButton("Play again", systemImage: "arrow.counterclockwise", prominent: false, fullWidth: true) { playAgain() }
-                CirclesPillButton("Done", prominent: false, fullWidth: true) { close() }
+                CirclesPillButton(String(localized: "Share journey"), systemImage: "square.and.arrow.up", fullWidth: true) { share(journey: true) }
+                CirclesPillButton(String(localized: "Play again"), systemImage: "arrow.counterclockwise", prominent: false, fullWidth: true) { playAgain() }
+                CirclesPillButton(String(localized: "Done"), prominent: false, fullWidth: true) { close() }
             } else if session.hasNext {
-                CirclesPillButton("Next picture", systemImage: "chevron.right", fullWidth: true) { go(1) }
+                CirclesPillButton(String(localized: "Next picture"), systemImage: "chevron.forward", fullWidth: true) { go(1) }
+                    .accessibilityIdentifier("finished-next-picture")
                     .disabled(isBusy)
-                CirclesPillButton("Share", systemImage: "square.and.arrow.up", prominent: false, fullWidth: true) { share(journey: false) }
+                CirclesPillButton(String(localized: "Share"), systemImage: "square.and.arrow.up", prominent: false, fullWidth: true) { share(journey: false) }
+                    .accessibilityIdentifier("finished-share")
             } else {
-                CirclesPillButton("Share", systemImage: "square.and.arrow.up", fullWidth: true) { share(journey: false) }
-                CirclesPillButton("Play again", systemImage: "arrow.counterclockwise", prominent: false, fullWidth: true) { playAgain() }
+                CirclesPillButton(String(localized: "Share"), systemImage: "square.and.arrow.up", fullWidth: true) { share(journey: false) }
+                CirclesPillButton(String(localized: "Play again"), systemImage: "arrow.counterclockwise", prominent: false, fullWidth: true) { playAgain() }
             }
         }
         .frame(maxWidth: 360)
@@ -489,7 +496,8 @@ public struct PlayScreen: View {
         let isFirst = !hasLoaded
         finish = nil
         finishRequested = false
-        caption = nil
+        selectedCaption = nil
+        loadedItemID = nil
         hideSuggestions = false
         applied = []
         controller.stopAutoReveal()
@@ -510,6 +518,7 @@ public struct PlayScreen: View {
                 Haptics.shared.transition()
                 await controller.transition(to: loaded.image, focus: loaded.focus)
             }
+            loadedItemID = item.id
             hasLoaded = true
             // Only the picture the session opened with continues a saved reveal; journey steps start fresh.
             let cells = session.aspect.cells
@@ -526,7 +535,7 @@ public struct PlayScreen: View {
                 }
             }
         } catch {
-            loadError = (error as? LocalizedError)?.errorDescription ?? "This picture could not be opened."
+            loadError = (error as? LocalizedError)?.errorDescription ?? String(localized: "This picture could not be opened.")
         }
     }
 
@@ -624,7 +633,7 @@ public struct PlayScreen: View {
     }
 
     private func completed() {
-        guard !isRestoring else { return }
+        guard !isRestoring, pictureReady else { return }
         let item = session.current
         finishRequested = true
         SoundEngine.shared.play(.complete)
@@ -652,14 +661,18 @@ public struct PlayScreen: View {
 
     // MARK: Share and save
 
+    // During a morph, the next picture's ideas can arrive before the canvas changes.
+    private var pictureReady: Bool {
+        !isBusy && loadedItemID == session.current.id
+    }
+
     private func currentSegment() -> ShareSegment? {
-        guard let image = controller.sourceImage else { return nil }
-        let log = controller.replayLog
-        return ShareSegment(image: image, focus: controller.focus, grid: log.grid, events: log.events,
-                            caption: caption ?? info?.caption)
+        guard pictureReady, let info else { return nil }
+        return ShareSegment(picture: info, replay: controller.replayLog, selectedCaption: selectedCaption)
     }
 
     private func share(journey: Bool) {
+        guard pictureReady else { return }
         advance?.cancel()
         var list = journey ? session.items.compactMap { segments[$0.id] } : []
         if list.isEmpty, let segment = currentSegment() { list = [segment] }
@@ -669,7 +682,7 @@ public struct PlayScreen: View {
     }
 
     private func save() {
-        guard info != nil, controller.splitCount > 0 else { return }
+        guard loadedItemID == session.current.id, controller.splitCount > 0 else { return }
         let item = session.current
         let id = item.pieceID ?? UUID()
         if item.pieceID == nil { session.items[session.index].pieceID = id }
@@ -706,7 +719,7 @@ private struct ProgressBadge: View {
 
     var body: some View {
         let progress = controller.progress
-        ProgressRing(value: progress, label: "\(Int((progress * 100).rounded(.down)))%", diameter: 40)
+        ProgressRing(value: progress, label: (floor(progress * 100) / 100).formatted(.percent.precision(.fractionLength(0))), diameter: 40)
             .onChange(of: progress) { onChange() }
     }
 }

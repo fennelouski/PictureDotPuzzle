@@ -13,7 +13,7 @@ let package = Package(
     ],
     targets: [
         .target(name: "CirclesModel", dependencies: ["CirclesCore", "CirclesMedia", "CirclesContent", "CirclesInbox"]),
-        .testTarget(name: "CirclesModelTests", dependencies: ["CirclesModel"]),
+        .testTarget(name: "CirclesModelTests", dependencies: ["CirclesModel", "CirclesInbox"]),
     ],
     swiftLanguageModes: [.v5]
 )

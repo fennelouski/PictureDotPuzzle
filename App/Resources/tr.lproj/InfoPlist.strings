@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Circles to the Max";
+"Image" = "Görsel";
+"NSCameraUsageDescription" = "Circles, gördüklerinizi noktalara dönüştürmek için kamerayı kullanır. Çalışmanızı kaydetmeye veya paylaşmaya siz karar verirsiniz.";
+"NSPhotoLibraryAddUsageDescription" = "Circles, dışa aktardığınız resimleri ve videoları fotoğraf arşivinize kaydeder.";

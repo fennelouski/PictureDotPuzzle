@@ -213,3 +213,15 @@ import Testing
         #expect(CanvasAspect.closest(toWidth: 0, height: 10) == .square)
     }
 }
+
+@Suite struct CirclesTextTests {
+    @Test func standalonePackageUsesReadableCounts() {
+        #expect(CirclesText.points(0) == "0 points")
+        #expect(CirclesText.points(1) == "1 point")
+        #expect(CirclesText.pictures(1) == "1 picture")
+        #expect(CirclesText.pictures(23) == "23 pictures")
+        #expect(CirclesText.unopened(1) == "1 picture could not be opened.")
+        #expect(CirclesText.unopened(2) == "2 pictures could not be opened.")
+        #expect(CirclesText.position(3, 10) == "3 of 10")
+    }
+}

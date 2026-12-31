@@ -160,20 +160,20 @@ public final class Library {
             Achievement(id: id, title: title, detail: detail, symbolName: symbol, progress: min(1, Double(value) / Double(target)))
         }
         return [
-            goal("first", "First reveal", "Finish a picture", "sparkle", stats.picturesFinished, 1),
-            goal("ten", "Getting the picture", "Finish 10 pictures", "photo.stack", stats.picturesFinished, 10),
-            goal("fifty", "Gallery wall", "Finish 50 pictures", "photo.on.rectangle.angled", stats.picturesFinished, 50),
-            goal("k1", "A thousand dots", "Split 1,000 dots", "circle.grid.2x2", stats.splits, 1_000),
-            goal("k100", "Dot storm", "Split 100,000 dots", "circle.grid.3x3", stats.splits, 100_000),
-            goal("m1", "To the max", "Split 1,000,000 dots", "circle.hexagongrid", stats.splits, 1_000_000),
-            goal("journey", "Traveler", "Finish a journey", "map", stats.journeysFinished, 1),
-            goal("journeys", "Globetrotter", "Finish 5 journeys", "globe", stats.journeysFinished, 5),
-            goal("shapes", "Shape collector", "Finish a picture in every shape", "star.square.on.square", stats.shapesUsed.count, ShapeKind.allCases.count),
-            goal("styles", "Stylist", "Finish a picture in every style", "paintpalette", stats.stylesUsed.count, DotStyle.allCases.count),
-            goal("streak3", "Three in a row", "Play 3 days running", "flame", stats.bestStreak, 3),
-            goal("streak7", "Full week", "Play 7 days running", "calendar", stats.bestStreak, 7),
-            goal("guess", "Sharp eye", "Score 4,000 in Guess the emoji", "eye", stats.guessBest, 4_000),
-            goal("share", "Show and tell", "Export a picture or video", "square.and.arrow.up", stats.exports, 1),
+            goal("first", String(localized: "First reveal"), String(localized: "Finish a picture"), "sparkle", stats.picturesFinished, 1),
+            goal("ten", String(localized: "Getting the picture"), String(localized: "Finish 10 pictures"), "photo.stack", stats.picturesFinished, 10),
+            goal("fifty", String(localized: "Gallery wall"), String(localized: "Finish 50 pictures"), "photo.on.rectangle.angled", stats.picturesFinished, 50),
+            goal("k1", String(localized: "A thousand dots"), String(localized: "Split 1,000 dots"), "circle.grid.2x2", stats.splits, 1_000),
+            goal("k100", String(localized: "Dot storm"), String(localized: "Split 100,000 dots"), "circle.grid.3x3", stats.splits, 100_000),
+            goal("m1", String(localized: "To the max"), String(localized: "Split 1,000,000 dots"), "circle.hexagongrid", stats.splits, 1_000_000),
+            goal("journey", String(localized: "Traveler"), String(localized: "Finish a journey"), "map", stats.journeysFinished, 1),
+            goal("journeys", String(localized: "Globetrotter"), String(localized: "Finish 5 journeys"), "globe", stats.journeysFinished, 5),
+            goal("shapes", String(localized: "Shape collector"), String(localized: "Finish a picture in every shape"), "star.square.on.square", stats.shapesUsed.count, ShapeKind.allCases.count),
+            goal("styles", String(localized: "Stylist"), String(localized: "Finish a picture in every style"), "paintpalette", stats.stylesUsed.count, DotStyle.allCases.count),
+            goal("streak3", String(localized: "Three in a row"), String(localized: "Play 3 days running"), "flame", stats.bestStreak, 3),
+            goal("streak7", String(localized: "Full week"), String(localized: "Play 7 days running"), "calendar", stats.bestStreak, 7),
+            goal("guess", String(localized: "Sharp eye"), String(localized: "Score 4,000 in Guess the emoji"), "eye", stats.guessBest, 4_000),
+            goal("share", String(localized: "Show and tell"), String(localized: "Export a picture or video"), "square.and.arrow.up", stats.exports, 1),
         ]
     }
 }

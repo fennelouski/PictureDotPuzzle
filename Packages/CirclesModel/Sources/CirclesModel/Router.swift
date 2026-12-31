@@ -1,6 +1,7 @@
 import CirclesContent
 import CirclesCore
 import CirclesInbox
+import CirclesMedia
 import CoreGraphics
 import Foundation
 import Observation
@@ -41,14 +42,20 @@ public struct ShareSegment: @unchecked Sendable {
     public var grid: CanvasGrid
     /// Splits in the order the player made them. Empty means "make an automatic reveal".
     public var events: [SplitEvent]
-    public var caption: String?
+    public let caption: String?
 
-    public init(image: CGImage, focus: CGPoint?, grid: CanvasGrid, events: [SplitEvent], caption: String? = nil) {
-        self.image = image
-        self.focus = focus
-        self.grid = grid
-        self.events = events
-        self.caption = caption
+    /// Metadata may suggest a caption. Only an idea chosen for this picture can seed the editor.
+    public init(picture: PictureInfo, replay: ReplayLog, selectedCaption: FunSuggestion?) {
+        image = picture.image
+        focus = picture.focus
+        grid = replay.grid
+        events = replay.events
+        if let selectedCaption, case .caption(let text) = selectedCaption.action,
+           picture.suggestions.contains(selectedCaption) {
+            caption = text
+        } else {
+            caption = nil
+        }
     }
 }
 
@@ -98,6 +105,7 @@ public final class AppRouter {
     public var isImporting = false
 
     @ObservationIgnored private var isDrainingInbox = false
+    @ObservationIgnored private var inboxNeedsCheck = false
     @ObservationIgnored private let settings: AppSettings
     @ObservationIgnored private let library: Library
 
@@ -119,20 +127,20 @@ public final class AppRouter {
 
     /// Continues a saved piece where it was left.
     public func play(piece: Piece) {
-        play([SessionItem(title: piece.title, source: piece.source, pieceID: piece.id)], title: piece.title, aspect: piece.aspect)
+        play([SessionItem(title: piece.displayTitle, source: piece.source, pieceID: piece.id)], title: piece.displayTitle, aspect: piece.aspect)
     }
 
     /// Plays newly imported pictures, reporting any that failed.
     public func playImported(_ items: [SessionItem], failed: Int = 0) {
         if failed > 0 {
-            notice = failed == 1 ? "1 picture could not be opened." : "\(failed) pictures could not be opened."
+            notice = CirclesText.unopened(failed)
         }
         guard !items.isEmpty else { return }
-        play(items, title: items.count == 1 ? items[0].title : "\(items.count) pictures", aspect: nil)
+        play(items, title: items.count == 1 ? items[0].title : CirclesText.pictures(items.count), aspect: nil)
     }
 
     /// Imports image bytes (photo picker, paste, drop) and plays them.
-    public func open(imageData: [Data], title: String = "Photo") {
+    public func open(imageData: [Data], title: String = String(localized: "Photo")) {
         var items: [SessionItem] = []
         var failed = 0
         for data in imageData {
@@ -148,25 +156,45 @@ public final class AppRouter {
         do {
             playImported([try await PictureLoader.importRemote(url)])
         } catch {
-            notice = (error as? LocalizedError)?.errorDescription ?? "That link did not lead to a picture."
+            notice = (error as? LocalizedError)?.errorDescription ?? String(localized: "That link did not lead to a picture.")
         }
     }
 
     /// Plays whatever the share extension left in the shared inbox.
     public func openInbox() async {
+        await openInbox(.preferred(), loadLink: PictureLoader.importRemote)
+    }
+
+    func openInbox(_ inbox: SharedInbox, loadLink: (URL) async throws -> SessionItem) async {
         // Called every time the app becomes active, so do nothing visible when the inbox is empty.
         // A cold-start phase callback, an explicit inbox URL and a foreground transition can overlap.
-        guard !isDrainingInbox else { return }
-        let inbox = SharedInbox.preferred()
-        guard !inbox.pending().isEmpty else { return }
+        guard !isDrainingInbox else {
+            inboxNeedsCheck = true
+            return
+        }
+        var pending = inbox.pending()
+        guard !pending.isEmpty else { return }
         isDrainingInbox = true
         isImporting = true
         defer {
             isDrainingInbox = false
             isImporting = false
         }
-        let result = await PictureLoader.drainInbox(inbox)
-        playImported(result.items, failed: result.failed)
+        // A foreground notification can arrive after a slow batch took its snapshot.
+        // Fold any new arrivals into the same journey, even if several callbacks fired.
+        var seen = Set<UUID>()
+        var items: [SessionItem] = []
+        var failed = 0
+        while !pending.isEmpty {
+            inboxNeedsCheck = false
+            seen.formUnion(pending.map(\.id))
+            let batch = await PictureLoader.drainInbox(inbox, entries: pending, loadLink: loadLink)
+            items += batch.items
+            failed += batch.failed
+            guard inboxNeedsCheck else { break }
+            pending = inbox.pending().filter { !seen.contains($0.id) }
+        }
+        playImported(items, failed: failed)
     }
 
     /// Handles `circles://` links and image files opened from other apps.
@@ -175,7 +203,7 @@ public final class AppRouter {
             let scoped = url.startAccessingSecurityScopedResource()
             defer { if scoped { url.stopAccessingSecurityScopedResource() } }
             guard let data = try? Data(contentsOf: url, options: .mappedIfSafe) else {
-                notice = "That file could not be opened."
+                notice = String(localized: "That file could not be opened.")
                 return
             }
             open(imageData: [data], title: url.deletingPathExtension().lastPathComponent)

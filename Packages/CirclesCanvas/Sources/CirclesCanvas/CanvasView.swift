@@ -25,7 +25,7 @@ public struct CanvasView: View {
             MetalCanvas(controller: controller, hover: hover)
                 .id(ObjectIdentifier(controller))
         } else {
-            Label("Graphics are not available on this device", systemImage: "exclamationmark.triangle")
+            Label(String(localized: "Graphics are not available on this device"), systemImage: "exclamationmark.triangle")
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .padding()
@@ -231,7 +231,7 @@ final class CanvasMetalView: MTKView, MTKViewDelegate {
     // MARK: Accessibility
 
     override var accessibilityValue: String? {
-        get { String(localized: "\(Int((controller.progress * 100).rounded())) percent revealed") }
+        get { controller.progress.formatted(.percent.precision(.fractionLength(0))) }
         set {}
     }
 

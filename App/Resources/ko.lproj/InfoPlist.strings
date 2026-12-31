@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Circles to the Max";
+"Image" = "그림";
+"NSCameraUsageDescription" = "Circles는 카메라로 눈앞의 장면을 점으로 바꿉니다. 작품을 저장하거나 공유할지는 직접 선택할 수 있습니다.";
+"NSPhotoLibraryAddUsageDescription" = "Circles는 내보낸 이미지와 비디오를 사진 보관함에 저장합니다.";

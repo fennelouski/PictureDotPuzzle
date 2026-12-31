@@ -54,10 +54,11 @@ final class SuggestionTests: XCTestCase {
         let meta = square(date(2024, 8, 9))
         let two = suggest(meta, now: date(2026, 8, 9, hour: 3))
         XCTAssertEqual(two.first?.id, "caption.onThisDay")
-        XCTAssertEqual(two.first?.detail, "2 years ago today")
+        XCTAssertEqual(two.first?.title, "Add the date")
+        XCTAssertEqual(two.first?.detail, "Aug 9, 2024, 2 years ago today")
         XCTAssertEqual(two.first?.action, .caption("Aug 9, 2024, 2 years ago today"))
         XCTAssertFalse(two.contains { $0.id == "caption.date" }, "the anniversary caption replaces the plain date")
-        XCTAssertEqual(suggest(meta, now: date(2025, 8, 9)).first?.detail, "1 year ago today")
+        XCTAssertEqual(suggest(meta, now: date(2025, 8, 9)).first?.detail, "Aug 9, 2024, 1 year ago today")
         // Same day it was taken, or a different day, is not an anniversary.
         XCTAssertEqual(suggest(meta, now: date(2024, 8, 9)).map(\.id), ["caption.date"])
         XCTAssertEqual(suggest(meta, now: date(2026, 8, 10)).map(\.id), ["caption.date"])

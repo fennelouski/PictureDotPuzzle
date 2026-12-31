@@ -79,7 +79,7 @@ public struct PhotoMetadata: Codable, Sendable, Equatable {
 
     /// Like "iPhone 15 Pro, f/1.8, 1/120 s, ISO 64". Nil when the file has no camera info.
     public var cameraSummary: String? {
-        func short(_ x: Double) -> String { String(format: "%g", (x * 10).rounded() / 10) }
+        func short(_ x: Double) -> String { x.formatted(.number.precision(.fractionLength(0...1)).grouping(.never)) }
         var parts: [String] = []
         if let name = cameraModel ?? cameraMake { parts.append(name) }
         if let aperture, aperture > 0 { parts.append("f/" + short(aperture)) }
@@ -97,8 +97,13 @@ public struct PhotoMetadata: Codable, Sendable, Equatable {
     /// Like "38.72° N, 9.14° W". Nil without both coordinates.
     public var coordinateSummary: String? {
         guard let latitude, let longitude else { return nil }
-        return String(format: "%.2f° %@, %.2f° %@",
-                      abs(latitude), latitude >= 0 ? "N" : "S", abs(longitude), longitude >= 0 ? "E" : "W")
+        func coordinate(_ value: Double) -> String {
+            abs(value).formatted(.number.precision(.fractionLength(2)).rounded(rule: .toNearestOrAwayFromZero))
+        }
+        let ns = latitude >= 0 ? String(localized: "N") : String(localized: "S")
+        let ew = longitude >= 0 ? String(localized: "E") : String(localized: "W")
+        let format = NSLocalizedString("%1$@° %2$@, %3$@° %4$@", comment: "Latitude, hemisphere, longitude, hemisphere")
+        return String.localizedStringWithFormat(format, coordinate(latitude), ns, coordinate(longitude), ew)
     }
 
     /// The capture date as a medium date, like "Feb 14, 2024".

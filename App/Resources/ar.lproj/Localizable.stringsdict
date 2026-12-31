@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%lld pictures</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>لا صور</string>
+			<key>one</key>
+			<string>صورة واحدة</string>
+			<key>two</key>
+			<string>صورتان</string>
+			<key>few</key>
+			<string>%lld صور</string>
+			<key>many</key>
+			<string>%lld صورة</string>
+			<key>other</key>
+			<string>%lld صورة</string>
+		</dict>
+	</dict>
+	<key>%lld points</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>لا نقاط</string>
+			<key>one</key>
+			<string>نقطة واحدة</string>
+			<key>two</key>
+			<string>نقطتان</string>
+			<key>few</key>
+			<string>%lld نقاط</string>
+			<key>many</key>
+			<string>%lld نقطة</string>
+			<key>other</key>
+			<string>%lld نقطة</string>
+		</dict>
+	</dict>
+	<key>Found %lld faces</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>لم يُكتشف أي وجه</string>
+			<key>one</key>
+			<string>اكتُشف وجه واحد</string>
+			<key>two</key>
+			<string>اكتُشف وجهان</string>
+			<key>few</key>
+			<string>اكتُشفت %lld وجوه</string>
+			<key>many</key>
+			<string>اكتُشف %lld وجهًا</string>
+			<key>other</key>
+			<string>اكتُشف %lld وجه</string>
+		</dict>
+	</dict>
+	<key>%lld years ago today</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>اليوم</string>
+			<key>one</key>
+			<string>في مثل هذا اليوم قبل عام</string>
+			<key>two</key>
+			<string>في مثل هذا اليوم قبل عامين</string>
+			<key>few</key>
+			<string>في مثل هذا اليوم قبل %lld أعوام</string>
+			<key>many</key>
+			<string>في مثل هذا اليوم قبل %lld عامًا</string>
+			<key>other</key>
+			<string>في مثل هذا اليوم قبل %lld عام</string>
+		</dict>
+	</dict>
+	<key>%lld pictures could not be opened.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>تعذّر فتح %lld صورة.</string>
+			<key>one</key>
+			<string>تعذّر فتح صورة واحدة.</string>
+			<key>two</key>
+			<string>تعذّر فتح صورتين.</string>
+			<key>few</key>
+			<string>تعذّر فتح %lld صور.</string>
+			<key>many</key>
+			<string>تعذّر فتح %lld صورة.</string>
+			<key>other</key>
+			<string>تعذّر فتح %lld صورة.</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

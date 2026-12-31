@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Circles to the Max";
+"Image" = "Εικόνα";
+"NSCameraUsageDescription" = "Το Circles χρησιμοποιεί την κάμερα για να μετατρέψει ό,τι βλέπετε σε κουκκίδες. Εσείς επιλέγετε αν θα αποθηκεύσετε ή θα μοιραστείτε το έργο σας.";
+"NSPhotoLibraryAddUsageDescription" = "Το Circles αποθηκεύει τις εικόνες και τα βίντεο που εξάγετε στη βιβλιοθήκη φωτογραφιών σας.";

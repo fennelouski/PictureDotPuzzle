@@ -24,11 +24,11 @@ struct CirclesApp: App {
         }
         .commands {
             CommandGroup(replacing: .newItem) {
-                Button("New Emoji Picture") { router.sheet = .emoji }
+                Button(String(localized: "New Emoji Picture")) { router.sheet = .emoji }
                     .keyboardShortcut("n")
-                Button("Open Picture Link") { router.sheet = .link }
+                Button(String(localized: "Open Picture Link")) { router.sheet = .link }
                     .keyboardShortcut("l")
-                Button("Guess the Emoji") { router.sheet = .guess }
+                Button(String(localized: "Guess the emoji")) { router.sheet = .guess }
                     .keyboardShortcut("g")
             }
         }
@@ -109,7 +109,7 @@ struct RootView: View {
     private func runLaunchDemo() {
         switch UserDefaults.standard.string(forKey: "CirclesDemo") {
         case "play": if let pack = BuiltInPacks.all.first { router.play(pack: pack) }
-        case "photo": router.play([SessionItem(title: "Flowers", source: .bundled("SampleVase.jpg"))], title: "Flowers")
+        case "photo": router.play([SessionItem(title: String(localized: "Flowers"), source: .bundled("SampleVase.jpg"))], title: String(localized: "Flowers"))
         case "emoji": router.sheet = .emoji
         case "settings": router.sheet = .settings
         case "link": router.sheet = .link

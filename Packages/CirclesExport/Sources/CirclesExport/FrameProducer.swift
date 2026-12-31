@@ -103,6 +103,9 @@ final class FrameProducer {
         if time >= timing.holdEnd, current + 1 < request.segments.count {
             let next = request.segments[current + 1]
             if slotB != current + 1 {
+                // This is the first blended frame. Never carry a date or location
+                // over a different picture. enter(_:) installs the next caption.
+                stamps = watermark.map { [$0] } ?? []
                 renderer.setImage(next.image, slot: .b, grid: next.grid, focus: next.focus)
                 slotB = current + 1
             }

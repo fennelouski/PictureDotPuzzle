@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Circles to the Max";
+"Image" = "Afbeelding";
+"NSCameraUsageDescription" = "Circles gebruikt de camera om wat je ziet om te zetten in stippen. Je kiest zelf of je het werk bewaart of deelt.";
+"NSPhotoLibraryAddUsageDescription" = "Circles bewaart de afbeeldingen en video’s die je exporteert in je fotobibliotheek.";
